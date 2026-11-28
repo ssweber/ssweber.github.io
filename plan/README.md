@@ -31,6 +31,10 @@ Everything since those tags is on each repo's `main`, unreleased.
 - **Before a CLICK question goes to Sam, the session checks three things** (Sam, 2026-11-18). Is it already
   answered in one of the four repos? Can ClickNick's runner answer it today? Could the runner answer it
   with an extension? Only what is left goes to Sam, with a line on why the runner cannot do it.
+- **A PLC case runs only if its result could change what one of the packages does** (Sam, 2026-11-28).
+  If every possible result leaves the code as it is, the case is not run. For example, round b34 keeps a
+  Fill of "€" into TXT, because the PLC could store 80h or ACh. It drops a Copy of "Ā", because no TXT
+  byte is "Ā", so pyrung's refusal at build stands whatever the PLC stores.
 
 - Write each item in one place. If it crosses repos, it goes here. Otherwise it goes in the roadmap of the repo
   that owns it.
