@@ -618,11 +618,18 @@ turns a force and a patch into console commands, and a link should behave the sa
 - In this work, pyrung holds a link that waits for its address, gives a refusal a reason that a client can
   read, and reports which addresses it can link. That includes a slot that only a range reaches. pyrung
   treats a link, a force and a patch alike.
-- The design answers whether an address that no rung names exists for a link. Today, in a project that
-  ClickNick generates, a force and a patch work on such an address, and a link refuses. For ClickNick
-  0.26.0 Sam decided that such an address does not exist in the program yet. He has not ruled for pyrung.
-- pyrung's roadmap holds the cost: no kernel change, tags registered again at each reload, and three small
-  public names.
+- **An address that no rung reaches does not exist for the console** (Sam, 2026-11-28). He chose the
+  conservative design, which needs no deep change in pyrung. It is the starting position for the research,
+  and the two sessions test it against the code before Sam approves the design.
+  - A link and a force on such an address are held. pyrung accepts them, reports them as waiting, and
+    applies them at the first reload where a rung reaches the address.
+  - A patch on such an address is refused, because it is a single write and there is nothing to hold.
+  - Each refusal and each wait carries a reason code that a client can read.
+  - A slot that only a range reaches counts as reached, and pyrung reports such slots to the client.
+  - Today a force and a patch work on such an address in a project that ClickNick generates. That changes.
+  - Modbus is not part of this ruling. It reads and writes the PLC's memory, which holds every address.
+  - The parked branch `bob/link-unused`, which registers a tag for an address that no rung uses, is not
+    built.
 - ClickNick then drops its own waiting links and its match on the text of a refusal. It also gains a
   placeholder CPU with live switches, and a mark on a point that cannot take a link.
 
@@ -635,9 +642,9 @@ turns a force and a patch into console commands, and a link should behave the sa
   complete before a tag.
 - Give the go for the pyrung and ClickNick sessions to start on the order of 2026-11-28 (see "Order by
   repo"). Sam set the order that day and held the start.
-- Approve the design for links in pyrung before anyone builds it. The design says whether an address that
-  no rung names exists for a link, as it does today for a force and a patch (see the pyrung row).
-  Two pyrung bugs about a force on such an address also wait on this answer.
+- Approve the design for links in pyrung before anyone builds it (see "Links in pyrung"). Sam gave its
+  starting position on 2026-11-28. Two pyrung bugs about a force on an address that no rung reaches follow
+  that position.
 - Decide whether `read_csv` returns a rung of wires alone as drawn, or in the form CLICK's check gives it,
   with a `NOP`. This waits until after laddercodec 0.5.1.
 - Run `/reload-plugins` in a session after it has updated the `bob` plugin. No session waits on this.
