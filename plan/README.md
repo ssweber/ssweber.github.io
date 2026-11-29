@@ -64,6 +64,15 @@ Everything since those tags is on each repo's `main`, unreleased.
   CHANGELOG from the last tag against what merged, and writes it for a user. It drafts the release notes,
   which open with a short summary of what a reasonable user expects to learn: what changed for them, and
   what they must do. It writes the next steps into the roadmap.
+- **What a release note names** (Sam, 2026-11-29). A change gets its own line only if a user would notice
+  it in a form that people actually write. Changes that only an edge case reaches are summed up in one line.
+  Breaking holds only what a typical project can hit, or a public name that is removed. In the three
+  libraries the CHANGELOG stays complete, and edge-case changes go under their own heading. ClickNick does
+  not copy a library's changelog. A ClickNick release that moves a pin has one section, "Updated libraries",
+  with one line for each library: the version move, at most one sentence on what a ClickNick user would
+  notice, and a link to that library's changelog. A library with nothing to notice gets "fixes for rare
+  forms". ClickNick 0.28.0 is the first release that uses it, and the libraries follow from their next
+  release.
 - **A publish workflow does not run the tests again** (Sam, 2026-11-18). The ruleset on `main` requires a
   PR, the `ci` and `build` checks and a branch that is up to date, so a tagged commit on `main` has
   already passed. pyrung's test step also held a runner for 10 to 15 minutes. In its place the workflow
