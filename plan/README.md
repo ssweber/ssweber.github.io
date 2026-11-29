@@ -610,24 +610,29 @@ queue.
 
 ## Only Sam can do these
 
-- Publish each release (the tag is the gate). All four went out on 2026-11-20: pyclickplc 0.11.2,
-  laddercodec 0.5.0, pyrung 0.18.0 and ClickNick 0.26.0. Since then three repos hold work on `main` that
-  is done and not released: pyclickplc (the five bytes), pyrung (the marker, the junction fix and the
-  text of a refused link) and ClickNick (three fixes). ClickNick's marker work waits on the pyrung
-  release.
-- Tag the next round when the sessions report ready, in this order: pyclickplc 0.11.3, laddercodec 0.5.1,
-  pyrung 0.18.1, and then ClickNick 0.27.0 after `make smoke` passes on those pins. It was first planned as 0.26.1. All four went out on 2026-11-25, with pyclickplc 0.12.0 the same day. pyclickplc 0.11.3 and
-  laddercodec 0.5.1 went out on 2026-11-25.
+- Publish each release (the tag is the gate). The latest releases are in the line at the top of this file.
+  pyclickplc's `main` holds one fix that is not released: `parse_block_tag` misread a comment such as
+  "Level < 5" with a block tag (#93). ClickNick pins it after the release.
+- Choose what moves forward after the stock-take of 2026-11-28. The planner proposed export and import
+  through laddercodec first, then console commands for every change and links, then recording and `how()`.
+  Sam has not decided. Each repo's open items are in its roadmap, and its shelf is under "Shelved".
 - Approve the design for links in pyrung before anyone builds it. The design says whether an address that
   no rung names exists for a link, as it does today for a force and a patch (see the pyrung row).
+  Two pyrung bugs about a force on such an address also wait on this answer.
 - Decide whether `read_csv` returns a rung of wires alone as drawn, or in the form CLICK's check gives it,
   with a `NOP`. This waits until after laddercodec 0.5.1.
 - Run `/reload-plugins` in a session after it has updated the `bob` plugin. No session waits on this.
 - Decide what a declared `min`, `max` or `choices` means on a tag that the ladder writes (pyrung, deferred).
+- Decide whether pyrung supports or refuses a pointer inside an expression or `math()`. Today it crashes the
+  scan, or fails at build in `math()`.
+- Approve the size of the instruction relations that pyrung's codegen would record, about 1,600 to 2,100
+  lines.
+- Decide on task programs, and whether the `how()` compare counts last-resort steps (pyrung, not scheduled).
+- laddercodec's roadmap lists four items under "Later" that wait on Sam: `decode_project()`, where a formula
+  refusal goes in the CSV cell, `replace(..., allow=)`, and the Syntax Check rules that `check()` does not
+  report.
 - At the PLC: wiring, power cycles, and distinct live X inputs for laddercodec's runs B and C. ClickNick's
-  roadmap lists the other runner jobs that need Sam or the PLC, under "Needs Sam or the PLC". pyclickplc
-  has one question for a real PLC. Its rule for a TXT initial value and its rule for a value at run time
-  disagree about € and U+0080. Only a PLC shows what it holds for an initial value of €.
+  roadmap lists the other runner jobs that need Sam or the PLC, under "Needs Sam or the PLC".
 - Give the go for a run that writes to the PLC or that needs a person at the PLC. That includes pyrung's
   hardware round. The pyrung session's list for that round on 2026-11-19: a SUM across a gap between X
   or Y slots; `copy(5, TXT1)` and `copy(-5, TXT1)`; the hex constants; what a PLC does to a read-only bit
