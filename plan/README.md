@@ -32,9 +32,13 @@ Everything since those tags is on each repo's `main`, unreleased.
   answered in one of the four repos? Can ClickNick's runner answer it today? Could the runner answer it
   with an extension? Only what is left goes to Sam, with a line on why the runner cannot do it.
 - **A PLC case runs only if its result could change what one of the packages does** (Sam, 2026-11-28).
-  If every possible result leaves the code as it is, the case is not run. For example, round b34 keeps a
-  Fill of "€" into TXT, because the PLC could store 80h or ACh. It drops a Copy of "Ā", because no TXT
-  byte is "Ā", so pyrung's refusal at build stands whatever the PLC stores.
+  If every possible result leaves the code as it is, the case is not run. For example, a Copy of "Ā" into
+  TXT is not run, because no TXT byte is "Ā", so pyrung's refusal at build stands whatever the PLC stores.
+- **Only a common case is fixed now. Every other CLICK edge case is shelved** (Sam, 2026-11-28). A common
+  case is wrong output or a crash in a form people actually write. A session that is unsure shelves the
+  case. The shelf is a "Shelved" section in each repo's `scratchpad/roadmap.md`, with one line per case
+  that says how to reproduce it. A shelved case gets no fix, no PLC round and no question to Sam. The
+  shelf is reviewed once the current roadmap is covered. Round b34, a Fill of "€" into TXT, is shelved.
 
 - Write each item in one place. If it crosses repos, it goes here. Otherwise it goes in the roadmap of the repo
   that owns it.
