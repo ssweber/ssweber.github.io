@@ -7,6 +7,16 @@ release, because a copied shape grows with every release and loses parts.
 The rule for what gets a line is in [`README.md`](README.md) under "What a release note names". In short:
 a change gets its own line only if a user would notice it in a form that people actually write.
 
+## Restraint
+
+Release notes carry Sam's name, and a long or padded note reads badly on him. Shorter is better.
+
+- Say each thing once, in the fewest plain words. A release with one fix has notes of two sentences.
+- Leave out how the change was made, how it was tested and what was found on the way.
+- Leave out praise and emphasis: no "major", "powerful", "exciting" or "now even better", and no emoji.
+- Do not list edge cases. One line sums them up, and the CHANGELOG holds them.
+- If a line would not change what a reader does or expects, cut it.
+
 ## The two texts
 
 - **The CHANGELOG is the record.** It is complete. Every change that a release ships has a line there.
