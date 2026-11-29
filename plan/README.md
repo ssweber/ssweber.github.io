@@ -356,8 +356,6 @@ turns a force and a patch into console commands, and a link should behave the sa
   "Level < 5" with a block tag (#93). ClickNick pins it after the release.
   ClickNick's `main` holds 21 commits since 0.27.0, and the ClickNick session confirms that Review Changes is
   complete before a tag.
-- Give the go for the pyrung and ClickNick sessions to start on the order of 2026-11-28 (see "Order by
-  repo"). Sam set the order that day and held the start.
 - Approve the design for links in pyrung before anyone builds it (see "Links in pyrung"). Sam gave its
   starting position on 2026-11-28. Two pyrung bugs about a force on an address that no rung reaches follow
   that position.
