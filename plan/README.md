@@ -2,7 +2,8 @@
 
 This is the coordination point for pyclickplc, laddercodec, pyrung and ClickNick. It holds the work that
 crosses repos, written once, and the rules all four share. Work inside one repo lives in that repo's
-`scratchpad/roadmap.md`.
+`scratchpad/roadmap.md`. This file does not repeat a roadmap. It holds the order between repos, the
+shared rules and the decisions that wait on Sam (Sam, 2026-11-28).
 
 **What this work is for.** The work in this plan has three aims. First, pyrung and laddercodec do what CLICK
 does. Where they differ from CLICK, the fix is to match CLICK, or to refuse what CLICK would turn into something
@@ -147,6 +148,10 @@ release's tag.
 
 ## Cross-repo work
 
+Each item keeps its number, and each step keeps its number, because the roadmaps cite them. A design
+that is settled and built is not kept here. The last copy of this file that held those designs is commit
+4bfb6a8.
+
 ### 1. One command path, and recording (pyrung, then ClickNick)
 
 A recording is a text file of console commands. One replayer runs it. Three callers use that replayer: pytest,
@@ -154,17 +159,14 @@ ClickNick on every CLICK save, and the `replay` verb.
 
 Order:
 
-1. Done: the pyrung session deleted the April 2026 record machinery. The capture layer stays, because the
-   recording core builds on it.
-2. **Small core in pyrung** (started 2026-11-17 with Sam's OK). On `main`: `assert` as the check,
-   `run until <condition> within N` for milestones, and the fixed `replay`. Being built: `record` saves the
-   raw transcript, a recording carries its scan time, and the pytest plugin collects recordings. Three things
-   were not confirmed on `main` at this sitting: the tolerance on Reals, the error on an unknown tag, and a
-   headless `replay`.
+1. Done.
+2. **Small core in pyrung.** Three fixes are left, and pyrung's roadmap lists them under "The recording
+   core".
 3. **Console commands for every change, in pyrung.** Every action that changes state becomes a console
    command, so everything a user does can be recorded. The pyrung session deletes the old structured
    requests for those actions (force, patch, set mode and the rest) and does not wrap them. Reads stay as
-   requests. pyrung, ClickNick and the VS Code extension release together.
+   requests. pyrung, ClickNick and the VS Code extension release together. Links go with this step (see
+   "Links in pyrung").
 4. **ClickNick.** The panels send text. Recordings run on every CLICK save, off the Tk thread and only in a
    permanent workspace. Right-clicking offers "Assert this". Starting a recording prompts the workspace setup,
    so recordings land in a workspace that persists.
@@ -187,9 +189,7 @@ So the planned "verdict kernel" is the replayer plus `assert`. It is not a modul
 
 The goal is one source of truth for each CLICK fact. Fewer lines is a bonus, not the measure.
 
-- **pyclickplc owns address and bank facts.** These are released: `parse_address` as CLICK does it,
-  the stricter CSV reader, the XD/YD display range, and the helpers taken from ClickNick. ClickNick
-  uses them from pyclickplc 0.7.0. pyrung uses pyclickplc 0.8.0.
+- **pyclickplc owns address and bank facts.**
 - **laddercodec owns the CLICK ladder format, its field rules and its layout.** It stays dependency-free at
   runtime and keeps a small private copy of the bank facts. A parity test in laddercodec keeps the copy
   honest. The test uses pyclickplc as a dev-only dependency. It does not compare writable SC points.
@@ -200,339 +200,85 @@ The goal is one source of truth for each CLICK fact. Fewer lines is a bonus, not
   for Python that has no CLICK form; the advice in its messages; the importer's naming and emitting; and the
   project scaffold.
 
+**Where pyrung and laddercodec disagree on a field rule, the case is logged and the fix goes into
+laddercodec** (Sam, 2026-11-17). pyrung does not adopt a refusal only because laddercodec has it. Each case
+is a row in [`rule-decisions.md`](rule-decisions.md). Rows are decided there, one at a time, and nowhere
+else. If a row has no answer yet, CLICK's own dialog settles it.
+
+**One name per rule.** laddercodec names a refusal of a field rule with its kebab-case `.code`. That is the
+name that pyrung's `allow=` accepts. pyrung keeps a code of its own only for a rule that only pyrung has.
+
+**The test for a late fix** (the planner, 2026-11-19, from Sam's words: "there's always next release").
+Near a release, only a fault that a user would hit as wrong output goes in. That is output that CLICK
+cannot load or reads as another value, a wrong answer at run time, a crash, a form that CLICK accepts and
+laddercodec refuses, a form that the last release handled and `main` now refuses, or a public name that
+would break again later. Anything else gets a roadmap line.
+
 #### pyrung onto laddercodec
 
-On 2026-11-15, research agents sized this by reading `main` of the three repos. They ran probes and did not run
-the test suites. The sizes are unconfirmed until the owning sessions have checked them.
-
-| pyrung area | Lines | Lines that duplicate laddercodec |
-|---|---|---|
-| Export, `click/ladder` | 4,077 | about 650: the layout (the same algorithm; two programs came out byte-identical through both) and the token assembly |
-| Import, `click/codegen` | 7,719 | 1,300 to 2,000: CSV reading, token parsing, the grid-to-tree reduction. The earlier "7,500" was the size of the whole importer |
-| Validation and `capabilities.py` | about 4,600 | about 2,200: 34 of the 60 `CLK_` codes are field rules |
-
-**Where the two disagree, the case is logged and the fix goes into laddercodec** (Sam, 2026-11-17). This
-replaces "the refusal wins by default" of 2026-11-15. pyrung does not adopt a refusal only because laddercodec
-has it. Each case is a row in [`rule-decisions.md`](rule-decisions.md). If a row has no answer yet, CLICK's own
-dialog settles it.
-
-Sam decided on 2026-11-15 that the two sets are different kinds of finding. laddercodec's findings are what
-CLICK's editor will not accept in a field. Many of pyrung's corner cases are what a real PLC was seen to do in
-conformance testing.
-
-Of the 34 field rules, 25 refuse the same thing in both libraries. Every case where they differ is a
-row in [`rule-decisions.md`](rule-decisions.md), together with the rule for deciding a row. Rows are
-decided there, one at a time, and nowhere else.
-
-##### The joint release
-
-The joint release went out on 2026-11-20 as laddercodec 0.5.0 and pyrung 0.18.0. pyrung's validation goes
-through laddercodec for every instruction family, and pyrung's bank tables are gone. Export and import
-through laddercodec (steps 5 and 6) come next, as additive releases.
-
-- **One name per rule.** laddercodec names a refusal of a field rule with its kebab-case `.code`. That is the
-  name that pyrung's `allow=` accepts. pyrung keeps a code of its own only for a rule that only pyrung has.
-  There is no alias layer from the old `CLK_` names.
-- **What the release deferred, by name:** more message wording, a refusal with no code or no CLICK id, a
-  form that validation passes and the export refuses, a runner answer that only tightens a rule, a form
-  that CLICK's dialog refuses and laddercodec encodes without harm, parse-once, and laddercodec's four
-  export needs. Each has a line in its repo's roadmap.
-- **The test for a late fix** (the planner, 2026-11-19, from Sam's words: "make sure as we get to the
-  edges we don't start going in circles, there's always next release"). Near a release, only a fault that
-  a user would hit as wrong output goes in. That is output that CLICK cannot load or reads as another
-  value, a wrong answer at run time, a crash, a form that CLICK accepts and laddercodec refuses, a form
-  that the last release handled and `main` now refuses, or a public name that would break again later.
-  Anything else gets a roadmap line.
-
-Steps keep their numbers, because the roadmaps refer to them.
-
-1. Done, in laddercodec 0.5.0: one `FieldError` that carries every refusal of the instruction.
-2. Done, in pyrung 0.18.0: pyrung's validation on laddercodec.
+1. Done: one `FieldError` that carries every refusal of the instruction.
+2. Done: pyrung's validation goes through laddercodec.
 3. **The runner: whole grids, not samples.** For each dialog field, the runner tries every bank and
-   constant kind, and the answers are kept as test data in laddercodec. The laddercodec session
-   writes the case lists, ClickNick's runner runs them, and laddercodec commits the cases and
-   answers (Sam, 2026-11-16). That is the one place where CLICK's field rules are recorded.
-   laddercodec's rules are tested against it, and pyrung reaches it through laddercodec. A paste
-   followed by a copy back is a separate question from the dialog and gets its own runs. The runner
-   has run the Math, Copy, Out and Receive dialogs. The laddercodec session reports that it now
-   answers Compare and Search too. For Math, Copy and Out it ran the preflight and
-   risky lists, and the SD and SC picker lists. The picker lists answer the large SD and SC sweeps
-   without running those sweeps. By 2026-11-25 the runner had answered every case in the Fill,
-   Timer, Counter, Shift, For and Drum grids too. laddercodec's tests list 46 places where its rules
-   and CLICK's answers differ, and each one is marked deliberate or kept. What is left is CLICK's
-   saves. The laddercodec session wrote 29 save cases for kept differences where nobody recorded
-   what CLICK saves, and the runner runs them after ClickNick 0.27.0 (Sam, 2026-11-25). laddercodec also commits the 25 Fill, Math and Copy saves that the runner recorded
-   as J4.
-4. **laddercodec: catch up with the editor.** Decoding no longer depends on the checks. If a rule
-   refuses a stored value, laddercodec decodes it as its instruction and gives a warning. The rules
-   for Math, Copy, Out, Pack and Unpack are tightened to CLICK's answers, and laddercodec now
-   returns the editor's answer on every row of section A in `rule-decisions.md`. Left to do: the
-   other instruction families, as their grids arrive. laddercodec refuses what the editor refuses,
-   and what breaks the encoding or crashes CLICK on a paste. A rule that rests on what a PLC does
-   stays in pyrung.
-5. **Export through laddercodec.** The pyrung session makes pyrung build laddercodec's instruction
-   objects and hand over the circuit. laddercodec then lays it out and writes it, and pyrung's
-   layout and token assembly are removed. laddercodec's side is on its `main`. `lay_out(circuit)`
-   takes a `Circuit` and returns its CLICK rungs. `csv_rows()` returns the rows in memory.
-   `write_bundle()` writes `main.csv` plus `subroutines/<name>.csv`. It refuses two subroutine
-   names that differ only in case, as CLICK's own dialog does (GUI-036). The laddercodec session
-   settled two of pyrung's three needs on 2026-11-25 with nothing to build:
-   - `lay_out` keeps refusing a box after a box with pins. CLICK cannot hold that shape in one rung,
-     and its check refuses it. pyrung already refuses the shape and starts a new rung.
-   - Email, Home, Position and Velocity have no pin rows in CLICK. Their inputs are dialog fields,
-     and pyrung wires nothing to them.
-
-   One need is left. pyrung's conformance probes need a public way to build an instruction that the
-   checks refuse. Sam chose the form on 2026-11-18: `allow=` on `read_csv` and `read_bundle`. A
-   refusal whose code is listed is kept, and any other refusal raises. `encode()` and the CSV
-   writers write such an instruction from its fields. `unchecked=True` does not change. It is on
-   laddercodec's `main` (#127). On 2026-11-25 Sam approved the same keyword for one instruction:
-   `Copy(source=..., target=..., allow=(...))`. Each instruction class takes `allow=` as an
-   init-only keyword, and the object does not store it. It is in laddercodec 0.6.0 (#179).
+   constant kind, and laddercodec keeps the answers as test data. The laddercodec session writes the case
+   lists, ClickNick's runner runs them, and laddercodec commits the cases and answers (Sam, 2026-11-16).
+   The dialog grids are answered. What is left is CLICK's saves: 29 save cases for differences that
+   laddercodec keeps, where nobody has recorded what CLICK saves.
+4. **laddercodec: catch up with the editor.** laddercodec tightens each family's rules to its grid.
+   laddercodec refuses what the editor refuses, and what breaks the encoding or crashes CLICK on a paste.
+   A rule that rests on what a PLC does stays in pyrung.
+5. **Export through laddercodec.** This is pyrung's next big work. The pyrung session makes pyrung build
+   laddercodec's instruction objects and hand over the circuit. laddercodec then lays it out and writes
+   it, and pyrung's layout and token assembly are removed. Everything that the export needs is in
+   laddercodec 0.6.0: `lay_out(circuit)`, `csv_rows()`, `write_bundle()` and `allow=`.
+   - laddercodec's fields stay strings. pyrung's export turns each parsed operand into display-form text
+     in one function. A question that laddercodec's helpers do not answer gets one new helper, not typed
+     fields (Sam, 2026-11-25).
+   - `lay_out` refuses a box after a box with pins, as CLICK does. pyrung already starts a new rung there.
+   - Email, Home, Position and Velocity have no pin rows in CLICK, and pyrung wires nothing to them.
+   - pyrung adopts laddercodec's whole-program check here, and that check's API is provisional until then.
+   - The code that spells a constant from a Python value moves out of pyrung. laddercodec's encoder already
+     writes constants as CLICK stores them.
+   - pyrung's builder and importer refuse a Return in Main and an End in a subroutine, because CLICK's
+     paste silently empties them (Sam, 2026-11-26). laddercodec adds no finding for them.
 6. **Import reads laddercodec's objects.** This comes last. It is the smallest clean saving and the
    hardest blocker.
 
-**ClickNick's Review Changes compares objects, not CSV text.** Sam agreed the direction on 2026-11-21, and he
-approved the ClickNick session's design on 2026-11-26. The design is `DESIGN.md` in
-`clicknick-wt/buildbot/jobs/rc-objects/`. Today the diff compares laddercodec's CSV rows as text. A form that
-pyrung writes differently shows as a change. In `tumbler`, 8 Math rungs show as changed when nothing changed.
-Both sides also share one decode, so the diff cannot see a rung comment that the decode could not read, and
-a paste can erase that comment in CLICK.
+**pyrung imports a rung that CLICK's Syntax Check refuses, and says so** (Sam, 2026-11-16). CLICK saves a
+project that fails the Syntax Check, so an importer that refused the rung could not open that project. The
+message comes from laddercodec's `check()`. pyrung passes those findings on as they are and has no rule of
+its own for these shapes. No session has confirmed to the planner that this relay is in pyrung.
 
-Sam's seven decisions:
+**Copies of pyclickplc's facts in pyrung and ClickNick.** The list is `SURVEY.md` in
+`pyclickplc-wt/.bob/jobs/dup-survey/`. Each session replaces its copies in its own time. pyrung builds XD
+and YD blocks two ways, by display index and by MDB index. The pyrung session brings Sam a proposal when it
+replaces its copies.
 
-1. Both sides of the diff stay files, because the workspace export runs the user's Python in its own process.
-   ClickNick reads both into laddercodec's `Rung` and compares those. So this work does not wait for step 5.
-2. A Math formula compares in two steps. First it compares as its tokens, with `Rung ==`. Then it compares as
-   its parse in CLICK's order, which pyrung provides. Two guards protect the second step. pyrung's parse
-   returns None for a formula with an operator pair that no PLC round has confirmed, and ClickNick then
-   compares that formula as text. A pyrung test checks the parse against the values that the PLC gave. A
-   constant compares as its field holds it.
-3. pyrung keeps its bracket item, because shorter formulas stay under CLICK's length limit (OBJ-1008).
-4. The `# Rn` markers stay as the fallback, and for fresh generated source. `clicknick-cli rung list` takes
-   its numbers from `rung_sources.json`.
-5. The round-trip test is pyrung's, over its own CSV fixtures, before step 5.
-6. A comment guard asks before a paste that would erase a comment that ClickNick could not read. It names
-   the rung, and Cancel is the default.
-7. Pasting CLICK's own comment bytes waits until the guard is in and a user meets it.
+Two open lines:
 
-The ClickNick session builds the comment guard first, and then the first step of decision 2.
-
-**Moves into laddercodec** (Sam, 2026-11-16):
-
-- The program-structure rules (for-loop nesting depth, a oneshot or a return inside a loop, nested calls, the
-  8,000-step limit) and the step estimate, as a check on a whole program. Sam agreed on 2026-11-25 that
-  laddercodec builds it now, ahead of step 5. It checks laddercodec's own `Project` and is tested on real
-  CLICK projects. Its API stays provisional until pyrung adopts it in step 5. It is laddercodec #184. CLICK
-  answered 21 cases, and the check gives exactly CLICK's errors on each. Sam approved its code names on
-  2026-11-26: `for-without-next`, `next-without-for`, `for-nesting-depth`, `oneshot-inside-loop`,
-  `return-inside-loop` and `nested-call`, and the field `Finding.program`. Next come
-  `call-without-subroutine` (C010C), `break-outside-loop` (C010F) and `continue-outside-loop` (C0110), merged
-  as #185. A Call matches a subroutine name without regard to case, as in CLICK. The End and Return rules come
-  next, as `missing-end` (C0201) and `missing-return` (C0105), which Sam approved on 2026-11-26. Both fire only
-  when `check()` is given a whole `Project`, because a lone `Program` is usually a fragment. They wait for
-  runner cases on the shapes that CLICK hasn't answered yet. Both merged as #188, and the check shipped in
-  laddercodec 0.6.0 on 2026-11-26. CLICK's paste silently empties a Return in Main and an End in a subroutine.
-  Sam ruled that pyrung's builder and importer refuse them, and laddercodec adds no finding for them. The 8,000-step limit waits for a reliable step count. CLICK shows only a
-  box for it (GUI-039) and still saves.
-- Spelling a constant from a Python value (hex, Real, text). laddercodec's encoder now writes constants as
-  CLICK stores them. Nobody has moved the spelling code out of pyrung yet.
-
-**Decided (Sam, 2026-11-16): pyrung imports a rung that CLICK's Syntax Check refuses, and says so.** The runner
-has asked CLICK (`rule-decisions.md` section D), and the check refuses these four shapes: a bridge, pins that
-share contacts, a reset wire that also feeds an output, and a reset with nothing wired to it. pyrung's importer
-accepts all four and keeps doing so. Someone who draws such a rung is then told that CLICK will not accept it
-as drawn. Such a rung can also sit in a saved project. CLICK saves a project that fails the Syntax Check and
-only blocks the write to the PLC (Sam, 2026-11-16), so an importer that refused the rung could not open that
-project. The message comes from laddercodec's `check()`, which returns the Syntax Check's codes on its `main`.
-pyrung passes those findings on as they are (this is the relay) and has no rule of its own for these shapes.
-pyrung's bridge warning goes when the relay arrives. The relay needs laddercodec as a dependency, which pyrung
-gains in step 2. Until then the importer stays as it is.
-
-**Copies of pyclickplc's facts in pyrung and ClickNick.** The pyclickplc session surveyed both repos on
-2026-11-25 without changing them. Its list is `SURVEY.md` in `pyclickplc-wt/.bob/jobs/dup-survey/`, and
-the pyrung and ClickNick sessions have it.
-
-- Every copied fact already has a name in pyclickplc, so pyclickplc needs no new name. Most of those
-  names were in no `__all__` and no doc. Sam ruled on 2026-11-25 that each pyclickplc module declares
-  its public names in its own `__all__` and documents them. They are not exported from the top level.
-  The pyclickplc session is building this.
-- pyrung has four copies of the bit-bank set, six bank-name lists, its own `_PAIRED_BANKS`, and its
-  own value limits, which match pyclickplc's. 101 lines of its system-nickname code are left, and 5 of
-  them copy pyclickplc.
-- Nothing outside its own test uses `COMPARE_COMPATIBILITY`. `COMPARE_CONSTANT_COMPATIBILITY` is not
-  used only by its test. It feeds `HEX_CONSTANT_BANKS`, which the translator
-  and the hardware validation use. pyclickplc's `BANKS` gives the same set.
-- pyrung builds XD and YD blocks two ways. `ClickBlocks` counts by display index, 0 to 8. The tag map
-  parsers count by MDB index, 0 to 16. The pyrung session and Sam choose between them.
-- ClickNick has four copies of the timer and counter pairs, and an `ADDRESS_JUMPS` that matches
-  pyclickplc. One SC test is written by hand.
-- The ladder-writable SC and SD sets are not pyclickplc facts. pyrung removes them when the last
-  validation moves to laddercodec.
-
-Each session replaces its copies in its own time. The pyrung session does it after parse-once.
-
-#### In laddercodec
-
-0.5.0 holds the breaking API changes, the final code names (`docs/guides/codes.md`) and the public names
-that Sam reviewed. ClickNick moves onto the new names in its next release (its roadmap item 9).
-
-- **`FieldError.span` is in 0.6.0 (#177):** half-open `(start, end)` offsets into the expression as
-  typed, and None where no span applies.
-- **CLICK's own error ids** such as "(OBJ-023)" stay in messages, because CLICK shows them to the user.
 - laddercodec 0.5.0 removed the pyrung-specific sections from its `csv-format.md`. Nobody has confirmed that
   pyrung's docs hold them.
-- **The undecoded marker.** laddercodec 0.5.0 replaces a rung that it cannot decode with a marker rung. The
-  marker acts as End in the main program and as Return in a subroutine. pyrung runs the marker as a stop
-  that says why, as its first work after 0.18.0 (Sam, 2026-11-20). ClickNick then drops its stand-in rung,
-  its Simulator runs up to the marker, and its Check Program lists the marker.
+- Pasting CLICK's own comment bytes from ClickNick waits until a user meets the comment guard (Sam,
+  2026-11-26).
 
 ### 3. pyrung's public surface (pyrung, ClickNick)
 
 `pyrung`, `pyrung.click`, `pyrung.circuitpy`, `pyrung.validation` and `pyrung.live` are public. Everything
-under `pyrung.core` and `pyrung.dap` is internal. pyrung's half is on its `main` (#94). Every name that
-ClickNick uses has a public home, and the old internal paths still import. The ClickNick session moves
-ClickNick onto the public names with pyrung's deletions release, and adds a test that fails when one of them
-disappears. Its roadmap item 8 holds the list.
+under `pyrung.core` and `pyrung.dap` is internal.
 
-Sam decided on 2026-11-17 that the `Rung` to `rung` rename follows the pass. The rename is on pyrung's
-`main` (#95). The deletions release follows it, on its own and ahead of the joint release.
-The deletions release also removes the public name `Rung` (Sam, 2026-11-18). A rung is then written only as
-`with rung(...)`. The release went out as v0.17.0 on 2026-11-18.
+Two things are left, and both are pyrung's:
 
-**One path for findings** (Sam, 2026-11-18: "this is a real dual code paths that could be 1"). pyrung's own
-analysis findings carry a display, with the source line and a caret. Its CLICK findings carry flat text.
-The CLICK findings join the display. The planner set the order on 2026-11-18, in three parts:
-
-1. On pyrung's `main`: `ClickFinding` holds a display, as core's finding records do. A site that passes only
-   text gets a display with its location, its message and its hint. This needs nothing from laddercodec.
-2. On the validation branch, in two stages. The one place that turns a laddercodec refusal into a finding
-   builds a real display.
-   - Stage 1, now: the frame, a caret on the argument that the refusal's `.field` names, no caret label, and
-     laddercodec's message as the problem line. This needs nothing new from laddercodec.
-   - Stage 2, when laddercodec's Copy example is on its `main`: the caret label is laddercodec's `short()`,
-     and the hint is its `detail()`, then pyrung's advice, then CLICK's id.
-
-   The remaining instruction families follow through the same place, so each converts once.
-3. After the joint release: real frames for the checks that stay in pyrung. Those are the rules about
-   pyrung's own syntax, which laddercodec never sees, such as an expression outside Math. No site is
-   converted by hand if its rule is moving to laddercodec. Most of `hardware.py` is moving, family by
-   family, and so is part of `portability.py`. The pyrung session's list of which codes stay is in
-   `pyrung-wt/buildbot/jobs/notes/clk-codes.md`: 31 move, 6 wait for a whole-program check, and 20 stay.
-
-The joint release does not wait on part 3. The two code namespaces stay as Sam ruled on 2026-11-17.
-
-**The final shape of a CLICK finding in pyrung** (Sam, 2026-11-18). Core findings, pyrung's own CLICK
-checks and the findings that come from laddercodec all end as the same display, and one renderer prints
-them:
-
-```
-[constant-into-bit] error
- --> Main:R1
-  |
-  |  copy(5, Motor)
-  |          ^^^^^ C1 can't take 5
-  |
-  = hint: A number constant copies to DS, DD, DH, DF, YD, TD, CTD, SD or TXT.
-          Set or clear a bit with out(), latch() or reset(). CLICK's error is OBJ-024.
-```
-
-- The frame prints core's compact location. The long path stays on `ClickFinding.location` for callers.
-- The label has no subject, because the caret supplies it. So the operand under the caret prints as its
-  address alone. Any other operand in the label keeps its name, as in
-  `TD2 must be TD1 to match PumpDone (T1)`.
-- The hint is laddercodec's explanation, then pyrung's advice, then CLICK's id.
-- The frame helpers take any instruction and argument, so pyrung's own CLICK checks use them too.
-- The three code styles stay: `RUNG_*` for core, `CLK_*` for pyrung's CLICK checks, and kebab-case for
-  laddercodec's. The style shows who owns the rule.
-- Until part 3 is done, pyrung's own CLICK checks print a location, a message and a hint with no source
-  line. A report mixes the two looks until then, and Sam accepts that.
-
-**A laddercodec refusal keeps its parts** (Sam approved the design on 2026-11-18). This is done on
-laddercodec's `main` for every family (#140 to #149). A refusal keeps three parts, and its message is
-derived from them: the operand with its short rule, the explanation, and CLICK's id.
-
-- `str(err)` did not change. Each family's builder compared the old and new text of every refusal and
-  found no difference.
-- The public names are `message(names=None)`, `short(names=None)` and `detail(names=None)`. `names` maps an
-  address to a name. Sam confirmed the three names in the laddercodec session.
-- With names, an operand prints in the user's names and then in CLICK's form in parentheses. The parentheses
-  go when the two are the same. Examples: `Count (DS1)`, `Valve1..Valve2 (C1..C2)`, `DS[Ptr] (DS[DD1])`.
-- pyrung places its caret from the refusal's `.field`, so the field names are something pyrung reads.
-  Nobody has ruled them frozen. That is Sam's call, with the list of public names before the release.
-- The batch of message wording is on laddercodec's `main` (#152), and pyrung's pin has it. `short()` and
-  `detail()` drop the `Class.field` prefix, a bool prints as `True`, a text constant is quoted once, and
-  a name that is its own address prints once.
-- Not covered: `Finding`, `LayoutError`, `DecodeError` and `EncodeError`. ClickNick shows these messages as
-  plain text and needs no change. It can pass its nickname map later.
-
-**Later in pyrung: parse operands once, in the builder** (Sam, 2026-11-19: "parse, don't validate sounds
-like a winner"). Four places in pyrung each decide which operands are valid: each instruction's
-`execute()`, the compiled kernel, the CLICK checks, and the operand declarations that the shared validator
-adds. Each builder would turn its arguments into checked operand objects once, and the other three would
-accept only those objects. The split is Sam's: pyrung's parse covers the shape of an operand (its kind, its
-type, a range against a tag, a count), which is most of the value for a small part of the work. laddercodec
-keeps every CLICK rule, which is the long tail. It follows one small item, the undecoded marker (Sam,
-2026-11-20). The forms that validation passes and the export refuses wait for it, and so do the refusals
-that name no code (Sam, 2026-11-19: "parse will handle a lot of the edge I'm sure after in next").
-
-Sam agreed the shape on 2026-11-20. The planner read only the top of `core/instruction/operands.py`, so
-the pyrung session checks the fit against `execute()` and the kernel before it builds.
-
-- The operand declarations parse. `Operand.fits(value) -> bool` becomes `parse(call, arg, value) -> T`,
-  which returns a small frozen object or raises the refusal that it already words.
-- The results are a closed set of frozen dataclasses, one for each thing an operand can turn out to be,
-  such as a tag, a pointer, a constant and a range. `immediate` is a field of the result.
-- An instruction holds only parsed objects, and the builder is the one place where raw arguments come in.
-  The type checker holds that line, and the consumers do not check again.
-- Each consumer matches on the union and ends with `assert_never`, so a new kind of operand fails the
-  type check wherever it is not handled.
-- The parse holds what is fixed when the program is built. A value that is read at scan time stays with
-  the scan.
-- One family settles the result types first, and the others are swept from it (Sam: "It's always easier
-  to lock things down once we know the shape"). Copy has all three consumers.
-
-Copy, Fill and Blockcopy went first (pyrung #127), and they showed that the shape holds. Sam ruled on three
-questions on 2026-11-25:
-
-- **The Copy converter rule.** This rule says which converter can store into which bank. pyrung's core keeps its
-  own copy, because core states its rules in pyrung's tag types, which the P1AM shares. A pyrung test checks the copy
-  against laddercodec. It builds laddercodec's `Copy` for each pair and checks for `copy-converter-bank`.
-  laddercodec exports no table.
-- **How far the final check reaches.** The check that no reader tests an operand's kind again covers only the
-  code that reads operands. pyrung's `isinstance` calls in conditions, expression parts and the generic
-  walkers stay, and there is no list of allowed walkers. Sam wants to come back to those calls later.
-  Parsing contacts and comparisons would be its own piece of work, and nobody starts it now.
-- **The shape of the export.** laddercodec's fields stay strings, as settled below. pyrung's export turns each
-  parsed operand into display-form text in one function. A question that laddercodec's helpers do not answer
-  gets one new helper, not typed fields.
-
-The choice between the two XD and YD conventions stays open. The pyrung session brings Sam a proposal when
-it replaces its copies of pyclickplc's facts after parse-once.
+- Real frames, with the source line and a caret, for the CLICK checks that stay in pyrung. Until then a
+  report mixes two looks, and Sam accepts that.
+- pyrung's `isinstance` calls in conditions, expression parts and the generic walkers stay. Sam wants to
+  come back to them. Parsing contacts and comparisons would be its own piece of work, and nobody starts it
+  now.
 
 ### 4. CLICK runner (ClickNick; used by laddercodec and pyrung)
 
 The runner drives the CLICK software unattended, so work that needs CLICK no longer needs Sam. It is
-`devtools/click_runner.py` in ClickNick. The other repos call it as a command.
-
-It runs on Sam's desktop while he is away, and only on a CLICK that it started itself (Sam, 2026-11-15).
-Desktop mode has held up over the runs so far. Windows Sandbox stays the fallback. Sam would have to enable it,
-and it does not look needed. The runner relies on the clipboard and on ClickNick's window code, not on pixel
-positions.
-
-What it does now: paste and copy back; `try`, which asks the Math, Copy, Out, Receive, Compare contact and
-Search dialogs, writes results as it goes and resumes a long run; nickname CSV import; Read Data; System
-Configuration; the Address Picker.
-
-**CLICK drops a pasted operand whose address is not in the project** (found on 2026-11-19). The runner
-added only the addresses written in the rung's text before a paste. It missed the end that CLICK derives for
-a Copy of text and the tags in raw cells. The ClickNick session checked all 79 of the runner's paste runs,
-and six had missed an address. The laddercodec session marked each answer that rested on those six as held
-or changed. No row in `rule-decisions.md` changes. One earlier note was wrong, that CLICK's paste drops a
-Copy's end. CLICK keeps the end when its address is in the project. laddercodec's `addresses()` now
-returns every address a payload uses, so that the runner can add them first (#155). One loss had another
-cause. CLICK reads an empty flag on the clipboard as clear, and laddercodec's `decode_program()` wrote a
-set flag as empty. It now writes a set flag as the clipboard does (#154).
+`devtools/click_runner.py` in ClickNick, and its docstring says what it can do. The other repos call it as
+a command. It runs on Sam's desktop while he is away, and only on a CLICK that it started itself (Sam,
+2026-11-15).
 
 **Hardware rounds go through ClickNick too.** A job tool writes a project to the conformance PLC and reads the
 answers back. The other sessions queue their PLC questions with the ClickNick session. Sam is needed only for
@@ -540,15 +286,11 @@ wiring, power cycles and anything else that takes a person at the PLC.
 
 Jobs waiting:
 
-- the dialog work in item 2, step 3, in its order;
-- what CLICK writes on New (Open and Save As have run);
-- laddercodec's: Fill with text or a bare number (needs Fill mode); a character above
-  U+FFFF into TXT; a pointer on both sides; the Real edge and digits in Math; and PLC runs B and C, which
-  need distinct live X inputs (an input override, or Sam);
-- pyrung's: the Y gaps in slots 2 to 8, FC15 across an X gap, and reads past XD8/YD8. On 2026-11-17 the
-  ClickNick session did not list these as open. The two sessions are matching them up;
-- the three small checks under "Only Sam can do these", for a value that is typed into CLICK. The
-  runner has already answered them for a value that comes from a CSV import.
+- the 29 save cases in item 2, step 3;
+- pyrung's re-run of the conformance cases that changed since a CLICK confirmed them;
+- laddercodec's PLC runs B and C, which need distinct live X inputs (an input override, or Sam).
+
+Each roadmap lists its other runner questions. Most are on the shelf since 2026-11-28.
 
 ### 5. Test corpus (pyrung first; later all four)
 
@@ -562,42 +304,16 @@ Jobs waiting:
 
 ### 6. Prover search removal (pyrung, this site)
 
-Done, and released in pyrung v0.17.0 on 2026-11-18: the exhaustive search, the `Proven` verdict, lock files, the
-`pyrung lock` command, the `prove` console verb and the `lock=` tag flag are gone. The static facts stay,
-because `how()` and validation use them. They are now checked against real runs. The facts that those runs
-refuted are held as strict expected failures on pyrung's roadmap. This site no longer describes `prove` or
-lock files.
-
-Nothing is left.
+Done. Nothing is left.
 
 ### 7. One source for the agent tooling (all four)
 
-Until 2026-11-15 the BOB skill, the three agent files, the hook and the merge queue were copied into each
-repo, and four sessions were fixing the copies separately. They now have one source. It is a Claude Code plugin
-in its own repo, `bob`. The planner's agent built it from laddercodec's `chore/agentguard` branch and pyrung's
-queue.
+The BOB skill, the agent files, the hook and the merge queue have one source, the `bob` plugin repo. Each
+repo keeps two files, `.claude/bob/config.toml` and `.claude/bob/profile.md`. An install is pinned to the
+plugin commit that it was made from, and the plugin's README says how to pick up a later commit.
 
-- **Two layers.** The guard is common to all repos: the hook, its fail-closed shim, the bounded test runner,
-  the worktree helpers, the skill and the agent files. The queue (stages, presets, trains) is an add-on, and
-  only pyrung turns it on.
-- **Each repo keeps two files:** `.claude/bob/config.toml` and `.claude/bob/profile.md`. When a repo adopts the
-  plugin, it deletes everything else under `devtools/mergeq`, `devtools/agentguard`, `.claude/skills/bob` and
-  `.claude/agents/bob-*`.
-- **All four repos have adopted it** (2026-11-15), and their own copies are deleted. An install is pinned to
-  the plugin commit that it was made from. The plugin's README says how to pick up a later commit. That has
-  been done once in all four repos. The last step, `/reload-plugins` or a restart, is Sam's.
-- **Three changes on 2026-11-18** (plugin PR #12), from the snags that the sessions reported:
-  - A repo can list the reviewer's checks in its config (`reviewer_checks`). The reviewer may then run
-    exactly those commands inside the bounded runner. laddercodec needs one line for its grid check,
-    and that config change needs Sam's word. pyrung's `make docs-check` stays refused, because it
-    rebuilds the docs folders.
-  - The hook refuses a commit that carries a session trailer with a link.
-  - A builder writes what the code does now, and runs the last release only when it must say what
-    that release did. A reviewer checks each CHANGELOG entry in the diff against the base and the
-    branch. A first version added a report and a send-back step. Sam cut them as too much process.
-    The test is to check before a PR only what is expensive to fix after it.
-- **Tooling faults** are reported to the planner and fixed once, in the plugin repo. No repo patches its own
-  config around a fault. The plugin's `scratchpad/roadmap.md` lists the open ones.
+Tooling faults are reported to the planner and fixed once, in the plugin repo. No repo patches its own
+config around a fault. The plugin's `scratchpad/roadmap.md` lists the open ones.
 
 ## Order by repo
 
@@ -666,6 +382,8 @@ turns a force and a patch into console commands, and a link should behave the sa
   on 2026-11-18, until he writes "StopRuns". Those runs are on a CLICK that the runner starts, and they
   write nothing to the PLC.
 - Approve the name of each new public parameter or function in laddercodec, as with the other public names.
+- Rule whether the field names on a laddercodec refusal are frozen. pyrung places its caret from the
+  refusal's `.field`, so pyrung reads those names.
 - Confirm the deciding rule in `rule-decisions.md`, then decide the rows that it does not settle. Sam decided
   rows D1 and D3 first, on 2026-11-16. pyrung's importer keeps accepting rungs that CLICK's Syntax Check
   refuses, and it reports them.
