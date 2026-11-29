@@ -73,6 +73,8 @@ Everything since those tags is on each repo's `main`, unreleased.
   notice, and a link to that library's changelog. A library with nothing to notice gets "fixes for rare
   forms". ClickNick 0.28.0 is the first release that uses it, and the libraries follow from their next
   release.
+  [`release-templates.md`](release-templates.md) holds the templates for the CHANGELOG and the release
+  notes. A session fills in the template and does not copy the shape of the last release.
 - **A publish workflow does not run the tests again** (Sam, 2026-11-18). The ruleset on `main` requires a
   PR, the `ci` and `build` checks and a branch that is up to date, so a tagged commit on `main` has
   already passed. pyrung's test step also held a runner for 10 to 15 minutes. In its place the workflow
