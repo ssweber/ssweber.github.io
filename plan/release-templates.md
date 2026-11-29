@@ -84,7 +84,11 @@ Rules:
 - **Length.** A patch release has at most 1,000 characters. Any other release has at most 2,500. A
   screenshot does not count. If the text is over, cut changes and do not shorten words.
 - **The opening is one sentence.** A reader who stops there knows whether to upgrade.
-- **Three to six bullets.** Each starts with the outcome in bold, written from the user's side: "Choose
+- **Match the release.** Most releases need no story. A release with one or two fixes is two or three
+  sentences and no bullets. A release that changes how people work deserves a story: a short paragraph for
+  each of its two or three main changes, with a screenshot where it helps, as in ClickNick 0.20.0. No
+  release needs a wall of text. Which kind a release is, is Sam's call when he reads the draft.
+- **At most six bullets.** Each starts with the outcome in bold, written from the user's side: "Choose
   which checks to run", "Scrollbar thumbs drag again". It does not start with the name of a component.
 - **A behaviour change gets its own line** with what to do. Leave the line out when there is none, and for a
   patch say "No API changes" in the opening.
