@@ -26,9 +26,9 @@ Everything since those tags is on each repo's `main`, unreleased.
   unclear. Two sessions cannot settle a disagreement. A merge, a review result or a run result is not a
   stop. Sessions settle questions with each other directly. The planner answers a stop with the next step,
   taken from this file and from Sam's rulings, and keeps this file current from the roadmaps. A session still
-  talks to Sam directly. Only Sam gives the go for a tag, a release, a run that writes to the PLC, or a rule
-  decision.
-  He has preapproved the runs of ClickNick's runner (see "Only Sam can do these").
+  talks to Sam directly. Only Sam gives the go for a tag, a release or a rule decision. He has preapproved
+  the runs of ClickNick's runner, and the PLC cases that a session asks the ClickNick session for (see
+  "Only Sam can do these").
 - **Before a CLICK question goes to Sam, the session checks three things** (Sam, 2026-11-18). Is it already
   answered in one of the four repos? Can ClickNick's runner answer it today? Could the runner answer it
   with an extension? Only what is left goes to Sam, with a line on why the runner cannot do it.
@@ -373,14 +373,18 @@ turns a force and a patch into console commands, and a link should behave the sa
   report.
 - At the PLC: wiring, power cycles, and distinct live X inputs for laddercodec's runs B and C. ClickNick's
   roadmap lists the other runner jobs that need Sam or the PLC, under "Needs Sam or the PLC".
-- Give the go for a run that writes to the PLC or that needs a person at the PLC. That includes pyrung's
-  hardware round. The pyrung session's list for that round on 2026-11-19: a SUM across a gap between X
-  or Y slots; `copy(5, TXT1)` and `copy(-5, TXT1)`; the hex constants; what a PLC does to a read-only bit
-  inside an SC range that a coil writes, such as SC52 under `out(SC50..SC60)` (row R4 in
-  `rule-decisions.md`); and a Search and a Compare with a quote inside the text. No release waits on
-  this round. The case counts in pyrung's `docs/guides/conformance.md` wait on it. Sam preapproved every run of ClickNick's runner
-  on 2026-11-18, until he writes "StopRuns". Those runs are on a CLICK that the runner starts, and they
-  write nothing to the PLC.
+- Give the go for a write to the PLC that the approval below does not cover, and for anything that needs a
+  person at the PLC. Two things are approved until Sam writes "StopRuns".
+  - Every run of ClickNick's runner (Sam, 2026-11-18). Those runs are on a CLICK that the runner starts, and
+    they write nothing to the PLC.
+  - A PLC case that another session asks the ClickNick session for (Sam, 2026-11-25, confirmed 2026-11-29:
+    "other sessions can request stuff to clicky, typically at my request"). Such a case writes to the
+    conformance PLC only with `plc_write.py` under round b1's rules, or with round b12's `write_dialog.py`.
+    ClickNick's roadmap has the terms.
+
+  The two rules of 2026-11-28 limit both: a case runs only if its result could change what a package does,
+  and a shelved case gets no run. The case counts in pyrung's `docs/guides/conformance.md` wait on pyrung's
+  re-run (item 4). No release waits on it.
 - Approve the name of each new public parameter or function in laddercodec, as with the other public names.
 - Rule whether the field names on a laddercodec refusal are frozen. pyrung places its caret from the
   refusal's `.field`, so pyrung reads those names.
@@ -388,7 +392,6 @@ turns a force and a patch into console commands, and a link should behave the sa
   rows D1 and D3 first, on 2026-11-16. pyrung's importer keeps accepting rungs that CLICK's Syntax Check
   refuses, and it reports them.
 - Edit a ruleset, if a repo ever renames its `ci` job or its docs `build` job.
-- Delete the remote `dev` branch in pyrung, if it is still there. ClickNick has none.
 
 ## Settled without further work
 
