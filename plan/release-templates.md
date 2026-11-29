@@ -62,25 +62,56 @@ Rules:
 
 ## Release notes
 
+The model is the notes that Sam wrote by hand for ClickNick 0.23.0 and pyrung 0.15.0. They are about
+1,000 characters each. ttkbootstrap's notes have the same restraint.
+
 ```markdown
-<Who should upgrade and why, in one to three sentences. Lead with the change that matters most.>
+<One sentence on what the user can now do. For a patch, size the release: "A small patch release with one
+fix. No API changes.">
 
-**What you need to know.** The [changelog](link) has the details.
+- **<The outcome, as a short sentence.>** <One or two sentences in the user's terms.>
+- **<The outcome.>** <One or two sentences.>
 
-- **<Short name of the change.>** <One sentence in the user's terms.>
-- **Behaviour changes:** <each one with what to do, or "none">.
-- **Rare forms:** <one sentence that sums them up, or leave the line out>.
-- **Updated libraries:** <library> D.E.F, <library> D.E.F. <One sentence if a user would notice something.>
+**<Behaviour change, named>:** <what changed, and what to do.>
 
-<The line on requirements: which versions of the other packages this release needs.>
+Updated libraries: <library> D.E.F, <library> D.E.F. See the [changelog](link) for details.
+
+<How to update, in one line.>
 ```
 
 Rules:
 
-- At most eight bullets. If there are more than eight changes worth a bullet, group them.
-- No headings below the opening, and no list copied from the CHANGELOG.
-- A reader who stops after the opening sentences knows whether to upgrade.
-- pyrung keeps its standing note that a simulator is not a substitute for testing, after the opening.
+- **Length.** A patch release has at most 1,000 characters. Any other release has at most 2,500. A
+  screenshot does not count. If the text is over, cut changes and do not shorten words.
+- **The opening is one sentence.** A reader who stops there knows whether to upgrade.
+- **Three to six bullets.** Each starts with the outcome in bold, written from the user's side: "Choose
+  which checks to run", "Scrollbar thumbs drag again". It does not start with the name of a component.
+- **A behaviour change gets its own line** with what to do. Leave the line out when there is none, and for a
+  patch say "No API changes" in the opening.
+- **No headings**, and no list copied from the CHANGELOG. Rare forms get no bullet. They are in the
+  CHANGELOG, which the notes link.
+- pyrung keeps its standing note that a simulator is not a substitute for testing, after the opening. It
+  does not count toward the length.
+
+### The model: ClickNick 0.23.0
+
+```markdown
+Connect to CLICK projects with less setup and choose the program checks that matter for your PLC.
+
+- **A separate Access driver normally isn't needed on Windows x64.** ClickNick can use the Jet database
+  engine already built into Windows. If connecting fails, use **Help > About ClickNick > Test Connection**.
+- **Choose which checks to run.** ClickNick remembers your preferences and saves workspace-specific choices
+  with the project.
+- **Get better results for analog inputs.** Check Program recognizes the channel assignments saved in your
+  CLICK project, so values sampled from those inputs are no longer treated as constant just because they
+  start at zero.
+- **Find maintenance tools under Tools > Repairs.** Database verification also accepts ordinary X-address
+  nicknames.
+
+See [connection help](https://pyrung.com/clicknick/help/#database-connection) for details.
+
+Update with `uv tool upgrade clicknick`, or install this version with `uv tool install clicknick==0.23.0`.
+```
 
 ## Example: ClickNick, "Updated libraries"
 
