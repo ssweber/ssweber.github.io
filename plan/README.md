@@ -16,7 +16,7 @@ types, because core serves the P1AM as well as CLICK. laddercodec states CLICK's
 banks. Where both hold the same rule, a test checks that they agree. laddercodec checks its copy of
 pyclickplc's bank facts the same way (Sam, 2026-11-25).
 
-Last updated 2026-11-28. Latest releases: pyclickplc 0.13.0, laddercodec 0.6.0, pyrung 0.20.0, ClickNick 0.27.0.
+Last updated 2026-12-02. Latest releases: pyclickplc 0.13.1, laddercodec 0.6.1, pyrung 0.21.0, ClickNick 0.28.0.
 Everything since those tags is on each repo's `main`, unreleased.
 
 ## How to use this file
@@ -312,6 +312,20 @@ Each roadmap lists its other runner questions. Most are on the shelf since 2026-
 - **Later:** Sam's `click-plc-cookbook`, a folder of real programs, each with its own pyrung workspace. Only
   Sam sanitizes it, and no session has access before he opens it. Real programs then also exercise
   laddercodec's decoder, pyrung's import and ClickNick's Check Program.
+- **How Sam sanitizes a program: the stripped copy** (Sam, 2026-12-02). A stripped copy holds a program's
+  addresses and structure and nothing that names a machine. Sessions mine it for idioms, and each recipe is
+  then written fresh with names chosen for teaching.
+  - laddercodec's `write_bundle(strip=True)` writes no rung comments. It renames subroutines "Sub1", "Sub2"
+    in the order they appear, in the name, in every Call and in the file name. It writes "x" of the same
+    length for text that it knows is text, and "0.0.0.0" for an IP address. Numbers stay. Where it cannot
+    tell what is text, it stops and names the rung. It writes no map back to the old names. This is on
+    laddercodec's `main` and not released.
+  - The copy has a nickname file, so that each address keeps its initial value and its Retentive setting.
+    The nickname and the Address Comment are empty. A TXT initial value becomes "x".
+  - pyrung imports the copy with no change.
+  - ClickNick gets the way to save such a copy. The ClickNick session proposes its shape to Sam.
+  - Sam tries it on a few projects first and judges how recognizable they still are. Scrambling numbers,
+    such as the values that feed timer presets, is not built unless that trial shows a need.
 
 ### 6. Prover search removal (pyrung, this site)
 
@@ -330,10 +344,10 @@ config around a fault. The plugin's `scratchpad/roadmap.md` lists the open ones.
 
 | Repo | Order |
 |---|---|
-| pyrung | 0.20.0 went out on 2026-11-28, and parse-once is done. Sam set the order below on 2026-11-28. The session does not start it until Sam gives the go. First come the faults that a user can hit in normal use, with the cleanup branch on pyrung's roadmap. `ClickDataProvider` drops every other TXT that a client writes in one scan, and ClickNick's Data View can hit it. A free run that raises leaves ClickNick showing RUN. A debug launch borrows another project's TagMap. Then the big work: 1. Export and import through laddercodec (item 2, steps 5 and 6). Two fixes go in with it: a For loop with branches imports badly, and a rung over 32 rows can export. 2. Console commands for every change (item 1, step 3), together with links. See "Links in pyrung" below. 3. The three fixes left in the recording core. 4. `how()`. The static-facts debt is done just before it, because the facts feed `how()`. 5. float32 Reals, the per-PLC definitions table, the history API and calc into a pointer. Outside this order: the re-run of the conformance cases that changed since a CLICK confirmed them, which goes through ClickNick's queue; the other small fixes on the roadmap; and the export bracketing a Math formula only where precedence needs it (row M5 in `rule-decisions.md`), which is low priority (Sam, 2026-11-20). For now there is no watchdog stop (Sam, 2026-11-17). pyrung refuses a pointer inside an expression or `math()` when the program is built (Sam, 2026-11-28). Today it crashes the scan, or fails at build in `math()`. The refusal goes in with the first fixes. |
-| laddercodec | 0.6.0 went out on 2026-11-26. It holds the whole-program check and everything that pyrung's export needs. On `main` and not released: a Fill into TXT accepts one code page 1252 character (#193). Next: the step estimate and the 8,000-step limit, then the follow-ups in its roadmap's item 1 and "Later". Alongside these, it takes pyrung's reports from adopting the API, and it tightens the field rules as the runner returns each grid and the 29 save cases (item 2, step 3). |
-| pyclickplc | 0.13.0 went out on 2026-11-28. On `main` and not released: `parse_block_tag` reads a block tag that follows a "<" in the comment (#93). Its roadmap has nothing open. The rest is on its shelf. |
-| ClickNick | 0.27.0 went out on 2026-11-25. Its `main` pins pyrung 0.20.0 and pyclickplc 0.13.0. On `main` and not released: the comment guard (#189), the compare of each Math formula as pyrung's parse of it (#205), the Address Editor's warning on a TXT initial value that a PLC changes (#208), and about ten wording fixes in Review Changes. The session does not start new work until Sam gives the go. Then, in order: 1. The small follow-ups, and the user checks that a mock can automate (its roadmap's 4b), which end in one page of notices for Sam to read. 2. Its side of recording, which waits on pyrung's console commands and recording core. 3. Its side of links, which waits on the design and on pyrung. Its roadmap says that the unknown module waits on pyclickplc. pyclickplc has listed unknown module IDs since 0.12.0 (#79), so the session checks what is left of that item. |
+| pyrung | 0.21.0 went out on 2026-11-29, and parse-once is done. On `main` and not released: the import keeps each address's Retentive setting (#167), and three fixes to the import of `:named_array` and `:udt` groups. Sam set the order below on 2026-11-28. The session asks Sam for the go before each step. First comes the refusal of a pointer inside an expression, described at the end of this row. Then the big work: 1. Export and import through laddercodec (item 2, steps 5 and 6). Two fixes go in with it: a For loop with branches imports badly, and a rung over 32 rows can export. 2. Console commands for every change (item 1, step 3), together with links. See "Links in pyrung" below. 3. The three fixes left in the recording core. 4. `how()`. The static-facts debt is done just before it, because the facts feed `how()`. 5. float32 Reals, the per-PLC definitions table, the history API and calc into a pointer. Outside this order: the re-run of the conformance cases that changed since a CLICK confirmed them, which goes through ClickNick's queue; the other small fixes on the roadmap; and the export bracketing a Math formula only where precedence needs it (row M5 in `rule-decisions.md`), which is low priority (Sam, 2026-11-20). For now there is no watchdog stop (Sam, 2026-11-17). pyrung refuses a pointer inside an expression or `math()` when the program is built (Sam, 2026-11-28). Today it crashes the scan, or fails at build in `math()`. The refusal goes in with the first fixes. |
+| laddercodec | 0.6.1 went out on 2026-11-29. On `main` and not released: `write_bundle(strip=True)` (#199, see item 5), and two Email fixes. Next: the follow-ups in its roadmap's item 1 and "Later". Alongside these, it takes pyrung's reports from adopting the API, and it tightens the field rules as the runner returns each grid and the 29 save cases (item 2, step 3). |
+| pyclickplc | 0.13.1 went out on 2026-11-29, and nothing on `main` is unreleased. Its roadmap holds a few small items, the first a clearer error from `write_plc_name`. The rest is on its shelf. |
+| ClickNick | 0.28.0 went out on 2026-11-29. Its `main` pins pyrung 0.21.0, laddercodec 0.6.1 and pyclickplc 0.13.1, and nothing on `main` is unreleased. Sam gave the go for the stripped copy (item 5) on 2026-12-02. The session asks Sam for the go before its other work. In order: 1. The small follow-ups, and the user checks that a mock can automate (its roadmap's 4b), which end in one page of notices for Sam to read. Step 1 of 4b is merged, and step 2 is three sets of checks built in parallel. 2. Its side of recording, which waits on pyrung's console commands and recording core. 3. Its side of links, which waits on the design and on pyrung. Its roadmap says that the unknown module waits on pyclickplc. pyclickplc has listed unknown module IDs since 0.12.0 (#79), so the session checks what is left of that item. |
 
 ### Links in pyrung
 
@@ -355,18 +369,15 @@ turns a force and a patch into console commands, and a link should behave the sa
   - A slot that only a range reaches counts as reached, and pyrung reports such slots to the client.
   - Today a force and a patch work on such an address in a project that ClickNick generates. That changes.
   - Modbus is not part of this ruling. It reads and writes the PLC's memory, which holds every address.
-  - The parked branch `bob/link-unused`, which registers a tag for an address that no rung uses, is not
-    built.
+  - The parked branch `bob/link-unused`, which registered a tag for an address that no rung uses, is
+    deleted (Sam, 2026-12-02). pyrung's session keeps a bundle of it outside git.
 - ClickNick then drops its own waiting links and its match on the text of a refusal. It also gains a
   placeholder CPU with live switches, and a mark on a point that cannot take a link.
 
 ## Only Sam can do these
 
 - Publish each release (the tag is the gate). The latest releases are in the line at the top of this file.
-  pyclickplc's `main` holds one fix that is not released: `parse_block_tag` misread a comment such as
-  "Level < 5" with a block tag (#93). ClickNick pins it after the release.
-  ClickNick's `main` holds 21 commits since 0.27.0, and the ClickNick session confirms that Review Changes is
-  complete before a tag.
+  ClickNick's stripped copy needs a laddercodec release that holds `strip=True`.
 - Approve the design for links in pyrung before anyone builds it (see "Links in pyrung"). Sam gave its
   starting position on 2026-11-28. Two pyrung bugs about a force on an address that no rung reaches follow
   that position.
