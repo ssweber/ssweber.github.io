@@ -330,6 +330,36 @@ plugin commit that it was made from, and the plugin's README says how to pick up
 Tooling faults are reported to the planner and fixed once, in the plugin repo. No repo patches its own
 config around a fault. The plugin's `scratchpad/roadmap.md` lists the open ones.
 
+### 8. A faster export check (pyrung, laddercodec)
+
+pyrung's `TagMap.validate()` took 16 seconds of CPU time on the 3,786-rung conformance program. About 70% of
+that went to the full export that it runs inside. Sam asked for a shared plan on 2026-12-09: "16s is
+WAYYYYYYYYYYYY too long to be satisfied with". The pyrung and laddercodec sessions agreed this plan that day.
+
+Each check has one job. pyrung's `validate()` says whether a program would export. pyrung decides that from its
+own checks before any CSV is written. Field refusals come at build, and layout refusals come from `lay_out()`.
+laddercodec's read-back catches only bugs in laddercodec's writer. It never catches a fault in the user's
+program.
+
+Order:
+
+1. laddercodec lands circuit-rows. `csv_rows()` takes a Circuit and lays it out once. Sam approved the API on
+   2026-12-09. A test shows that `csv_rows(lay_out(c))` writes the same cells as `lay_out(c)` for all 3,872
+   fixture circuits.
+2. pyrung's `validate()` stops running the full export. Its step estimate prices the tokens that `lay_out()`
+   returns. A real export passes Circuits to `csv_rows()`. pyrung takes the check for a NOP with no coil from
+   laddercodec's `check()` once it has compared the two rules. A case that only pyrung's rule catches goes to
+   laddercodec, and then to ClickNick for a CLICK run.
+3. laddercodec runs its read-back only on a rung with a kept refusal, a raw instruction or a decoded blob
+   (Sam, 2026-12-09). A test that round-trips every fixture and field-sweep token covers the other rungs.
+   laddercodec also makes its hot path cheaper, including the slow path for a comment that holds `_`, `*` or
+   `\`.
+4. pyrung measures build times again on a quiet machine after both sides land.
+
+The step costs run alongside, when they are ready. laddercodec works out CLICK's step cost for each instruction
+from Program Size readings, with ClickNick's help. pyrung's `estimate_steps` then takes laddercodec's rule,
+with a test that the two agree.
+
 ## Order by repo
 
 | Repo | Order |
