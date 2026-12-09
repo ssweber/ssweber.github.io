@@ -21,14 +21,14 @@ An address that no rung reaches does not exist for the console.
 
 - pyrung accepts a force and a patch on any bank slot, whether or not a rung reaches it. `ClickDataProvider`
   makes a tag for any slot (`click/data_provider.py:178-200`).
-- pyrung refuses a link on an address that no rung names. `link_problem` checks only the tags that rungs name
-  (`dap/links.py:112-116`).
+- pyrung refuses a link on an address that no rung uses, with "no rung uses X" (`dap/links.py:110-116`).
+  `link_problem` then refuses any end that is not among the tags that rungs name (`core/harness.py:149-154`).
 - A slot that only a range reaches is treated two ways. A force or patch on it is accepted. A link on it probably
   fails with "unknown tag: X005", because `link_problem` does not count the range. No one has run this case.
 - A reload drops a force whose address no rung reaches any more, with the reason "gone". Nothing holds that force
   for a later reload. A reload does not carry pending patches.
 - Five places write refusal text: `dap/handlers/simulation.py:269` and `282-284` ("Unknown tag", "not mapped"),
-  `dap/links.py:112-116` ("no rung uses"), `harness.py:152-154` ("unknown tag: X"), `console.py:1150`
+  `dap/links.py:112-116` ("no rung uses"), `core/harness.py:152-154` ("unknown tag: X"), `dap/console.py:1150`
   ("{verb}: unknown tag"), and `force_patch.py`, which turns a `KeyError` into "Unknown tag".
 - Reason codes exist only on reload. `_Carry.reason` (`dap/reload_console.py:82-108`) and `BenchDrop` use "gone",
   "not forceable", "type changed", "unlinked", "in program", "invalid", "changed kind" and "in use". They go out
@@ -73,7 +73,7 @@ This is the pyrung investigator's suggestion. The code does not settle it.
 - The runner does not hold the waiting state. Its overrides do not know which addresses rungs reach.
 - `resolve_target_locked` (`dap/handlers/simulation.py:244-284`) is the one gate for force and patch. The console
   verbs and the request handlers all call it, so the reach test goes there.
-- `TagsRungsReach` (`core/input_overrides.py:185-412`) knows the slots that only a range reaches:
+- `TagsRungsReach` (`core/input_overrides.py:174-412`) knows the slots that only a range reaches:
   `_slots_by_name()` less `_named()` less `refused()`. No DAP frame lists them today. `tagTypes`, `tagHints` and
   `tagGroups` (`dap/adapter.py:834-885`) cover only the named tags. A list of reached slots would go beside them.
 
