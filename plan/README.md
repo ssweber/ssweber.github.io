@@ -361,6 +361,8 @@ turns a force and a patch into console commands, and a link should behave the sa
   - Modbus is not part of this ruling. It reads and writes the PLC's memory, which holds every address.
   - The parked branch `bob/link-unused`, which registered a tag for an address that no rung uses, is
     deleted (Sam, 2026-12-02). pyrung's session keeps a bundle of it outside git.
+- The two sessions wrote their research in [`links-design.md`](links-design.md) on 2026-12-09. It ends
+  with two questions for Sam.
 - ClickNick then drops its own waiting links and its match on the text of a refusal. It also gains a
   placeholder CPU with live switches, and a mark on a point that cannot take a link.
 
