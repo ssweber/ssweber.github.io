@@ -360,6 +360,26 @@ The step costs run alongside, when they are ready. laddercodec works out CLICK's
 from Program Size readings, with ClickNick's help. pyrung's `estimate_steps` then takes laddercodec's rule,
 with a test that the two agree.
 
+### 9. Python 3.15 across the ecosystem (all four)
+
+All four repos support Python 3.15 (Sam, 2026-12-10). ClickNick already claims 3.15 and tests it, but the
+libraries under it do not. Today:
+
+| Repo | `requires-python` | Classifiers | CI |
+|---|---|---|---|
+| pyclickplc | >=3.11 | 3.11 to 3.14 | 3.11, 3.12, 3.13, 3.14 |
+| laddercodec | >=3.11 | 3.11 to 3.14 | 3.11, 3.12, 3.13, 3.14 |
+| pyrung | >=3.11 | 3.11 to 3.13 | full suite on 3.11 and 3.14, bytecode tests on 3.12 and 3.13 |
+| ClickNick | >=3.13,<3.16 | 3.13 to 3.15 | 3.13, 3.14, 3.15 |
+
+Each library adds 3.15 to its classifiers and its CI matrix. pyrung runs its full suite on 3.11 and 3.15, and
+its bytecode tests on 3.12, 3.13 and 3.14. pyrung's bytecode tests already pass on CPython 3.15.2 (648 passed,
+2026-12-10), and every pyrung dependency installs there. The floor stays at 3.11 in the three libraries.
+
+Possibly (Sam, 2026-12-10): move the single Python version that each repo works on from 3.13 or 3.12 to 3.14.
+That version is set in `.python-version` (3.13 in pyclickplc, laddercodec and ClickNick, none in pyrung) and in
+the one-version CI jobs, such as docs and publish (3.12 in most repos, 3.13 in ClickNick).
+
 ## Order by repo
 
 | Repo | Order |
