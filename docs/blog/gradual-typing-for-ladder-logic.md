@@ -31,7 +31,7 @@ Adding `min=`, `max=`, or `choices=` isn't just for the engineer in the VS Code 
 
 ## Debugging backward
 
-When something goes wrong in a test, I used to read rungs and mentally simulate. Now I ask the engine `cause(FlowAlarm)` ("Why did the alarm fire?"), tracing backward to the exact contact that flipped. `effect(StartCmd)` ("What happens if I push that?"). `recovers(FlowAlarm)` ("Can this fault latch ever clear?") checks whether a reset path exists. Once every scan is a snapshot, tracing cause and effect is just a query over the history.
+When something goes wrong in a test, I used to read rungs and mentally simulate. Now I ask the engine `cause(FlowAlarm)` ("Why did the alarm fire?"), and it shows the exact contact that flipped, and where to look next. `why(FlowAlarm)` ("Why is it still on?") shows the rungs behind it with live values. Once every scan is a snapshot, tracing back is just a query over the history.
 
 ## AI that can actually help with ladder
 
