@@ -1,6 +1,6 @@
 # Gradual Typing for Ladder Logic
 
-*Update, November 2026: this post used to have two more sections, on an exhaustive `prove` check and on behavior lock files. Both were interesting to build, and I've since taken both out of pyrung. The search worked on small examples like this one, but it was hard to get right and didn't hold up on real programs, and I found I wasn't reaching for it. The best of it lives on inside `how()`, which works out how to drive a program to a given state and shows the steps. That one deserves its own post.*
+*Update, November 2026: this post used to have two more sections, on an exhaustive `prove` check and on behavior lock files. Both were interesting to build, and I've since taken both out of pyrung. The search worked on small examples like this one, but it was hard to get right and didn't hold up on real programs, and I found I wasn't reaching for it. For a while the best of it lived on in `how()`, which worked out how to drive a program to a given state. In December 2026 I took that out too, for the same reason. What stayed is `why()` and `cause()`, which explain what the program did.*
 
 If you build custom machines, you know the logic is never the hard part. A state machine, some interlocks, a handful of fault timers. You can sketch the whole control scheme on a napkin.
 
@@ -31,7 +31,7 @@ Adding `min=`, `max=`, or `choices=` isn't just for the engineer in the VS Code 
 
 ## Debugging backward
 
-When something goes wrong in a test, I used to read rungs and mentally simulate. Now I ask the engine `cause(FlowAlarm)` ("Why did the alarm fire?"), tracing backward to the exact contact that flipped. `effect(StartCmd)` ("What happens if I push that?"). `recovers(FlowAlarm)` ("Can this fault latch ever clear?") checks whether a reset path exists. Once every scan is a snapshot, tracing cause and effect is just a query over the history.
+When something goes wrong in a test, I used to read rungs and mentally simulate. Now I ask the engine `cause(FlowAlarm)` ("Why did the alarm fire?"), and it shows the exact contact that flipped, and where to look next. `why(FlowAlarm)` ("Why is it still on?") shows the rungs behind it with live values. Once every scan is a snapshot, tracing back is just a query over the history.
 
 ## AI that can actually help with ladder
 
