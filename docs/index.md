@@ -83,6 +83,66 @@ Condition on the rung, instruction in the body. Same scan order as the PLC, so w
 </div>
 </div>
 
+## Wiring and screens in Python
+
+> Once I had Python and AI for my ladder, doing the screens and schematics by hand felt like the '90s. So I built the other two.
+>
+> — Sam
+
+A machine also has a wiring drawing and operator screens. These two tools let you write them in Python. Each one works on its own, and neither needs a CLICK. Both are early work, so check what they make before you use it on a machine.
+
+<div class="tool-panel" markdown>
+### Wiring: ferrule
+
+Write each circuit as a row, the way the schematic reads. ferrule numbers the wires, checks the circuits and draws the pages as a PDF, in US or IEC symbols. It isn't tied to a brand, and you don't need a PLC. Use the generic parts, or declare your own.
+
+This is one sheet. The quickstart has the whole file, where each device is declared once.
+
+```python
+with Sheet("Control"):
+    with power(DC_24V, ret=DC_0V):
+        with wire(stop.nc, Or(start, pump_starter.aux), pump_overload.trip.nc):
+            load(pump_starter)
+```
+
+[![Part of the sheet that this code draws: a stop button, a start button with the starter's contact under it, the overload contact and the starter's coil](images/ferrule-control.svg)](images/ferrule-control.svg)
+
+`pip install ferrule`, or `uv add ferrule` in a uv project.
+
+[ferrule quickstart](https://github.com/ssweber/ferrule/blob/main/docs/getting-started/quickstart.md){ .md-button }
+</div>
+
+<div class="tool-panel" markdown>
+### Screens: pycmore
+
+Say what goes on the screen of an AutomationDirect C-more panel, and look at it in your browser. pycmore picks the places, sizes, colors and fonts, and makes a file that the C-more software imports. It can also write a first Python script from the screens of an old EA9 or C-more Micro project. You need Windows and the C-more software for the import.
+
+```python
+with screen(1, "Fill tank"):
+    with row():
+        text_display(
+            "State",
+            tag="State",
+            states={0: "Stopped", 1: "Filling", 2: "Too full"},
+            roles={1: "success", 2: "danger"},
+            grow=1,
+        )
+        lamp("Valve", tag="Valve_Open", on="OPEN", off="CLOSED")
+    with row():
+        numeric_display("Level, %", tag="Level", limits=(0, 100), grow=1)
+        numeric_entry("Fill to, %", tag="Setpoint", limits=(0, 90), grow=1)
+    with row(grow=1):
+        button("Start", tag="Start", role="start", grow=1)
+        button("Stop", tag="Stop", role="stop", grow=1)
+```
+
+![The preview of this screen: the state Filling, an open valve, two numbers, Start and Stop](images/pycmore-fill-tank.svg){ .tool-panel__screen }
+
+`pip install pycmore`, or `uv add pycmore` in a uv project.
+
+[pycmore docs](https://pyrung.com/pycmore/){ .md-button }
+</div>
+
 ## Why
 
 CLICK PLCs ship with no simulator, no version control beyond copies of a `.ckp`, and no way to test a program short of downloading it to a real PLC. You draw the ladder in CLICK Programming Software, download it to hardware, and hope. The Structured Text crowd has options. The ladder crowd doesn't.
@@ -92,13 +152,17 @@ pyrung is that option. It is an engine that runs ladder the way a CLICK scans it
 A simulator is only as good as its engine, so pyrung is checked against a real CLICK, one case at a time. [Does Click Have a Simulator? Now It Does](blog/click-plc-simulator.md) tells how, and the [conformance page](https://pyrung.com/pyrung/guides/conformance/) has the current count.
 
 !!! warning "A simulator, not a substitute for testing"
-    The conformance results come from one CPU, and yours may differ in ways the suite doesn't reach. Test on the real machine, with proper safeguards, before anything interacts with people. pyrung and ClickNick are independent projects, not affiliated with or endorsed by AutomationDirect.
+    The conformance results come from one CPU, and yours may differ in ways the suite doesn't reach. Test on the real machine, with proper safeguards, before anything interacts with people. pyrung, ClickNick and pycmore are independent projects, not affiliated with or endorsed by AutomationDirect.
 
 ## Who it's for
 
 **CLICK programmers** who want to see a program run before it is on a machine. Keep drawing ladder in CLICK. ClickNick simulates what you saved and shows the rung-by-rung difference before you paste anything back.
 
 **Controls engineers** who want to test CLICK logic without hardware. Write with plain tag names, map them to X, Y, C, and DS addresses when you're ready, and let the validator tell you what CLICK's memory banks will and won't accept before you find out at the PLC.
+
+**People who draw or build control panels**, with any brand of parts. Write the wiring as text with ferrule, and see each change in a diff. When a pin isn't connected, ferrule names the line and the fix.
+
+**People who make C-more screens**, with any PLC. Write the screens as text with pycmore, and check them in your browser before you import them.
 
 **Python developers** entering industrial automation. pyrung teaches ladder logic in the language and tools you already have: Python, pytest, and VS Code. Start with [Know Python? Learn Ladder Logic.](https://pyrung.com/pyrung/learn/)
 

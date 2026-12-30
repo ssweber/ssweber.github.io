@@ -68,3 +68,28 @@ Modbus TCP client and server for CLICK PLCs, plus the data I/O for addresses and
 [pyclickplc →](https://pyrung.com/pyclickplc/)
 </div>
 </div>
+
+## Wiring and screens
+
+ferrule is for the wiring drawing, and pycmore is for the operator screens. Each one works on its own, and neither needs a CLICK.
+
+<div class="library-cards" markdown>
+<div class="library-card" markdown>
+<span class="library-card__name">ferrule</span>
+
+### The drawing
+
+Control panel wiring as Python. It numbers the wires, checks the circuits and draws the pages, in US or IEC symbols. It works with any brand of parts, with or without a PLC.
+
+[ferrule →](https://github.com/ssweber/ferrule)
+</div>
+<div class="library-card" markdown>
+<span class="library-card__name">pycmore</span>
+
+### The screens
+
+Screens for AutomationDirect C-more panels as Python, with a preview in your browser. It can create the tags for a CLICK, Productivity or Do-more PLC. For another PLC, it uses the tags that your C-more project has. Windows.
+
+[pycmore →](https://pyrung.com/pycmore/)
+</div>
+</div>
