@@ -20,40 +20,55 @@ It started with ladder: a rung in Python that still reads like a rung. The wirin
 
     <figure class="pl-ladder">
       <figcaption>CLICK</figcaption>
-      <svg viewBox="0 0 320 185" role="img" aria-label="Two ladder rungs. Start latches Motor; Stop resets Motor.">
-        <line class="pl-ladder__rail" x1="22" y1="22" x2="22" y2="161"></line>
-        <line class="pl-ladder__rail" x1="298" y1="22" x2="298" y2="161"></line>
-
-        <g class="pl-ladder__rung" data-ladder-rung="set">
-          <line class="pl-ladder__wire" x1="22" y1="61" x2="86" y2="61"></line>
-          <line class="pl-ladder__contact" x1="86" y1="47" x2="86" y2="75"></line>
-          <line class="pl-ladder__contact" x1="112" y1="47" x2="112" y2="75"></line>
-          <line class="pl-ladder__wire" x1="112" y1="61" x2="246" y2="61"></line>
-          <circle class="pl-ladder__coil" cx="263" cy="61" r="17"></circle>
-          <line class="pl-ladder__wire" x1="280" y1="61" x2="298" y2="61"></line>
-          <text class="pl-ladder__label" x="99" y="39" text-anchor="middle">Start</text>
-          <text class="pl-ladder__coil-mark" x="263" y="66" text-anchor="middle">S</text>
-          <text class="pl-ladder__label" x="263" y="38" text-anchor="middle">Motor</text>
-          <path class="pl-ladder__power" d="M22 61 H86 M86 61 H112 M112 61 H246 M280 61 H298"></path>
+      <svg viewBox="0 0 283 188" font-family="Segoe UI, sans-serif" role="img" aria-label="Two CLICK ladder rungs. Start sets Motor. Stop resets Motor.">
+        <g class="pl-ladder__rung" data-ladder-rung="set" transform="translate(0 0)">
+          <line x1="5" y1="4" x2="5" y2="81" stroke="#000000" stroke-width="1"/>
+          <rect class="pl-ladder__live" x="100" y="55" width="13" height="19"/>
+          <line x1="5" y1="64" x2="100" y2="64" stroke="#000000" stroke-width="1"/>
+          <line x1="113" y1="64" x2="207" y2="64" stroke="#000000" stroke-width="1"/>
+          <line x1="100" y1="55" x2="100" y2="73" stroke="#000000" stroke-width="2"/>
+          <line x1="113" y1="55" x2="113" y2="73" stroke="#000000" stroke-width="2"/>
+          <rect x="93" y="41" width="9" height="9" fill="#2f4a46" stroke="#000000"/>
+          <text x="98" y="49" class="badge" fill="#86e0d4" text-anchor="middle">B</text>
+          <text x="105" y="50" class="addr">C1</text>
+          <text x="106" y="35" class="nick" fill="#1a1aff" text-anchor="middle">Start</text>
+          <line x1="207" y1="64" x2="207" y2="64" stroke="#000000" stroke-width="1"/>
+          <rect class="pl-ladder__live" x="221" y="53" width="45" height="23"/>
+          <line x1="207" y1="64" x2="216" y2="64" stroke="#000000" stroke-width="1"/>
+          <path d="M219.5 53.5 A5 11 0 0 0 219.5 74.5" fill="none" stroke="#000000" stroke-width="1"/>
+          <path d="M267.5 74.5 A5 11 0 0 0 267.5 53.5" fill="none" stroke="#000000" stroke-width="1"/>
+          <text x="243.5" y="68.5" class="addr" text-anchor="middle">SET</text>
+          <rect x="225" y="41" width="9" height="9" fill="#2f4a46" stroke="#000000"/>
+          <text x="230" y="49" class="badge" fill="#86e0d4" text-anchor="middle">B</text>
+          <text x="237" y="50" class="addr">Y001</text>
+          <text x="243.5" y="35" class="nick" fill="#1a1aff" text-anchor="middle">Motor</text>
         </g>
-
-        <g class="pl-ladder__rung" data-ladder-rung="reset">
-          <line class="pl-ladder__wire" x1="22" y1="127" x2="86" y2="127"></line>
-          <line class="pl-ladder__contact" x1="86" y1="113" x2="86" y2="141"></line>
-          <line class="pl-ladder__contact" x1="112" y1="113" x2="112" y2="141"></line>
-          <line class="pl-ladder__wire" x1="112" y1="127" x2="246" y2="127"></line>
-          <circle class="pl-ladder__coil" cx="263" cy="127" r="17"></circle>
-          <line class="pl-ladder__wire" x1="280" y1="127" x2="298" y2="127"></line>
-          <text class="pl-ladder__label" x="99" y="105" text-anchor="middle">Stop</text>
-          <text class="pl-ladder__coil-mark" x="263" y="132" text-anchor="middle">R</text>
-          <text class="pl-ladder__label" x="263" y="104" text-anchor="middle">Motor</text>
-          <path class="pl-ladder__power" d="M22 127 H86 M86 127 H112 M112 127 H246 M280 127 H298"></path>
+        <g class="pl-ladder__rung" data-ladder-rung="reset" transform="translate(0 77)">
+          <line x1="5" y1="4" x2="5" y2="81" stroke="#000000" stroke-width="1"/>
+          <rect class="pl-ladder__live" x="100" y="55" width="13" height="19"/>
+          <line x1="5" y1="64" x2="100" y2="64" stroke="#000000" stroke-width="1"/>
+          <line x1="113" y1="64" x2="207" y2="64" stroke="#000000" stroke-width="1"/>
+          <line x1="100" y1="55" x2="100" y2="73" stroke="#000000" stroke-width="2"/>
+          <line x1="113" y1="55" x2="113" y2="73" stroke="#000000" stroke-width="2"/>
+          <rect x="93" y="41" width="9" height="9" fill="#2f4a46" stroke="#000000"/>
+          <text x="98" y="49" class="badge" fill="#86e0d4" text-anchor="middle">B</text>
+          <text x="105" y="50" class="addr">C2</text>
+          <text x="106" y="35" class="nick" fill="#1a1aff" text-anchor="middle">Stop</text>
+          <line x1="207" y1="64" x2="207" y2="64" stroke="#000000" stroke-width="1"/>
+          <rect class="pl-ladder__live" x="221" y="53" width="45" height="23"/>
+          <line x1="207" y1="64" x2="216" y2="64" stroke="#000000" stroke-width="1"/>
+          <path d="M219.5 53.5 A5 11 0 0 0 219.5 74.5" fill="none" stroke="#000000" stroke-width="1"/>
+          <path d="M267.5 74.5 A5 11 0 0 0 267.5 53.5" fill="none" stroke="#000000" stroke-width="1"/>
+          <text x="243.5" y="68.5" class="addr" text-anchor="middle">RST</text>
+          <rect x="225" y="41" width="9" height="9" fill="#2f4a46" stroke="#000000"/>
+          <text x="230" y="49" class="badge" fill="#86e0d4" text-anchor="middle">B</text>
+          <text x="237" y="50" class="addr">Y001</text>
+          <text x="243.5" y="35" class="nick" fill="#1a1aff" text-anchor="middle">Motor</text>
         </g>
-
         <g class="pl-ladder__motor" aria-hidden="true">
-          <circle cx="263" cy="166" r="5"></circle>
-          <text x="251" y="170" text-anchor="end">Motor</text>
-          <text data-motor-label x="273" y="170">ON</text>
+          <circle cx="239" cy="176" r="5"></circle>
+          <text x="229" y="180" text-anchor="end">Motor</text>
+          <text data-motor-label x="248" y="180">ON</text>
         </g>
       </svg>
     </figure>

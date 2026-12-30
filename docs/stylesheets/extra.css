@@ -148,37 +148,25 @@
   padding: 0.25rem 0.4rem 0.45rem;
 }
 
-.pl-ladder__rail,
-.pl-ladder__wire,
-.pl-ladder__contact,
-.pl-ladder__coil {
-  fill: none;
-  stroke: #606a63;
-  stroke-width: 2.4;
-  stroke-linecap: square;
-  vector-effect: non-scaling-stroke;
+/* ClickNick's layout code drew these rungs. The sizes and the two colors are its own. */
+.pl-ladder text {
+  fill: #000;
+  font-size: 12px;
 }
 
-.pl-ladder__power {
-  fill: none;
-  stroke: var(--pyrung-accent);
-  stroke-width: 4;
-  stroke-linecap: round;
-  opacity: 0;
-  transition: opacity 0.22s ease;
-  vector-effect: non-scaling-stroke;
+.pl-ladder text.nick {
+  fill: #1a1aff;
 }
 
-.pl-ladder__label,
-.pl-ladder__coil-mark,
-.pl-ladder__motor text {
-  fill: var(--pyrung-text);
-  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-  font-size: 11px;
-}
-
-.pl-ladder__coil-mark {
+.pl-ladder text.badge {
+  fill: #86e0d4;
+  font-size: 8px;
   font-weight: 700;
+}
+
+.pl-ladder__live {
+  fill: transparent;
+  transition: fill 0.22s ease;
 }
 
 .pl-ladder__motor circle {
@@ -186,10 +174,14 @@
   transition: fill 0.22s ease, filter 0.22s ease;
 }
 
-.pl-demo:not([data-pl-initialized])[data-state="start"] [data-ladder-rung="set"] .pl-ladder__power,
-.pl-demo:not([data-pl-initialized])[data-state="stop"] [data-ladder-rung="reset"] .pl-ladder__power,
-.pl-ladder__rung[data-pass="true"]:is([data-evaluation="condition-result"], [data-evaluation="body"]) .pl-ladder__power {
-  opacity: 1;
+.pl-demo:not([data-pl-initialized])[data-state="start"] [data-ladder-rung="set"] .pl-ladder__live,
+.pl-demo:not([data-pl-initialized])[data-state="stop"] [data-ladder-rung="reset"] .pl-ladder__live,
+.pl-ladder__rung[data-pass="true"]:is([data-evaluation="condition-result"], [data-evaluation="body"]) .pl-ladder__live {
+  fill: #7ee08a;
+}
+
+.pl-ladder__rung[data-pass="false"]:is([data-evaluation="condition-result"], [data-evaluation="body"]) .pl-ladder__live {
+  fill: #ffc9c9;
 }
 
 .pl-demo[data-motor-state="on"] .pl-ladder__motor circle {
@@ -513,7 +505,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pl-block > div,
   .pl-block .pl-anno,
-  .pl-ladder__power,
+  .pl-ladder__live,
   .pl-ladder__motor circle {
     transition: none;
   }
