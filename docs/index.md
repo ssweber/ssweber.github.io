@@ -83,7 +83,7 @@ Condition on the rung, instruction in the body. Same scan order as the PLC, so w
 </div>
 </div>
 
-## Wiring and screens, the same way
+## Wiring and screens in Python
 
 > I got so used to how Python projects work that I wanted the same thing for my controls work: plain text, tests, git, and an AI that can help.
 
@@ -92,7 +92,9 @@ A machine also has a wiring drawing and operator screens. These two tools let yo
 <div class="tool-panel" markdown>
 ### Wiring: ferrule
 
-Write each circuit as a row, the way the schematic reads. ferrule numbers the wires, checks the circuits and draws the pages as a PDF, in US or IEC symbols. It isn't tied to a brand or a PLC: use the generic parts, or declare your own.
+Write each circuit as a row, the way the schematic reads. ferrule numbers the wires, checks the circuits and draws the pages as a PDF, in US or IEC symbols. It isn't tied to a brand, and you don't need a PLC. Use the generic parts, or declare your own.
+
+This is one sheet. The quickstart has the whole file, where each device is declared once.
 
 ```python
 with Sheet("Control"):
@@ -101,9 +103,9 @@ with Sheet("Control"):
             load(pump_starter)
 ```
 
-![Part of the sheet that this code draws: a stop button, a start button with the starter's contact under it, the overload contact and the starter's coil](images/ferrule-control.svg)
+[![Part of the sheet that this code draws: a stop button, a start button with the starter's contact under it, the overload contact and the starter's coil](images/ferrule-control.svg)](images/ferrule-control.svg)
 
-`uv add ferrule`
+`pip install ferrule`, or `uv add ferrule` in a uv project.
 
 [ferrule quickstart](https://github.com/ssweber/ferrule/blob/main/docs/getting-started/quickstart.md){ .md-button }
 </div>
@@ -111,12 +113,18 @@ with Sheet("Control"):
 <div class="tool-panel" markdown>
 ### Screens: pycmore
 
-Say what goes on a C-more screen, and look at it in your browser. pycmore picks the places, sizes, colors and fonts, and makes a file that C-more imports. It can also turn an old EA9 or C-more Micro project into a Python script.
+Say what goes on the screen of an AutomationDirect C-more panel, and look at it in your browser. pycmore picks the places, sizes, colors and fonts, and makes a file that the C-more software imports. It can also write a first Python script from the screens of an old EA9 or C-more Micro project. You need Windows and the C-more software for the import.
 
 ```python
 with screen(1, "Fill tank"):
     with row():
-        text_display("State", tag="State", states=STATES, roles=ROLES, grow=1)
+        text_display(
+            "State",
+            tag="State",
+            states={0: "Stopped", 1: "Filling", 2: "Too full"},
+            roles={1: "success", 2: "danger"},
+            grow=1,
+        )
         lamp("Valve", tag="Valve_Open", on="OPEN", off="CLOSED")
     with row():
         numeric_display("Level, %", tag="Level", limits=(0, 100), grow=1)
@@ -128,7 +136,7 @@ with screen(1, "Fill tank"):
 
 ![The preview of this screen: the state Filling, an open valve, two numbers, Start and Stop](images/pycmore-fill-tank.svg){ .tool-panel__screen }
 
-`uv add pycmore`
+`pip install pycmore`, or `uv add pycmore` in a uv project.
 
 [pycmore docs](https://pyrung.com/pycmore/){ .md-button }
 </div>
@@ -151,6 +159,8 @@ A simulator is only as good as its engine, so pyrung is checked against a real C
 **Controls engineers** who want to test CLICK logic without hardware. Write with plain tag names, map them to X, Y, C, and DS addresses when you're ready, and let the validator tell you what CLICK's memory banks will and won't accept before you find out at the PLC.
 
 **People who draw or build control panels**, with any brand of parts. Write the wiring as text with ferrule, and see each change in a diff. When a pin isn't connected, ferrule names the line and the fix.
+
+**People who make C-more screens**, with any PLC. Write the screens as text with pycmore, and check them in your browser before you import them.
 
 **Python developers** entering industrial automation. pyrung teaches ladder logic in the language and tools you already have: Python, pytest, and VS Code. Start with [Know Python? Learn Ladder Logic.](https://pyrung.com/pyrung/learn/)
 

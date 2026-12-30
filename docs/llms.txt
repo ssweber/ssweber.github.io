@@ -10,4 +10,4 @@
 - [laddercodec](https://pyrung.com/laddercodec/): CLICK ladder clipboard and program format codec.
 - [pyclickplc](https://pyrung.com/pyclickplc/): CLICK-compatible Modbus TCP and address, nickname, and Data View tooling.
 - [ferrule](https://github.com/ssweber/ferrule): Control panel wiring as Python: wire numbers, circuit checks and drawn pages in US or IEC symbols. Not tied to a brand or a PLC.
-- [pycmore](https://pyrung.com/pycmore/): Operator screens for AutomationDirect C-more panels as Python, with a browser preview, and the tags, messages and alarms of an open project as text.
+- [pycmore](https://pyrung.com/pycmore/): Operator screens for AutomationDirect C-more panels as Python, with a browser preview. It also copies the tags, messages and alarms of an open project to text files and back. In C-more Micro, it copies only tags and messages.

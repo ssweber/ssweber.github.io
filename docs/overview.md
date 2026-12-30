@@ -71,7 +71,7 @@ Modbus TCP client and server for CLICK PLCs, plus the data I/O for addresses and
 
 ## Wiring and screens
 
-These two cover the rest of the machine. Each one works on its own, and neither needs a CLICK.
+ferrule is for the wiring drawing, and pycmore is for the operator screens. Each one works on its own, and neither needs a CLICK.
 
 <div class="library-cards" markdown>
 <div class="library-card" markdown>
@@ -88,7 +88,7 @@ Control panel wiring as Python. It numbers the wires, checks the circuits and dr
 
 ### The screens
 
-Screens for C-more panels as Python, with a preview in your browser. It makes the tags of a CLICK, a Productivity or a Do-more. For another PLC, it uses the tags that your project has.
+Screens for AutomationDirect C-more panels as Python, with a preview in your browser. It can create the tags for a CLICK, Productivity or Do-more PLC. For another PLC, it uses the tags that your C-more project has. Windows.
 
 [pycmore →](https://pyrung.com/pycmore/)
 </div>
