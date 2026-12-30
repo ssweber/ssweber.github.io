@@ -85,7 +85,9 @@ Condition on the rung, instruction in the body. Same scan order as the PLC, so w
 
 ## Wiring and screens in Python
 
-> I got so used to how Python projects work that I wanted the same thing for my controls work: plain text, tests, git, and an AI that can help.
+> Once I had Python and AI for my ladder, doing the screens and schematics by hand felt like the '90s. So I built the other two.
+>
+> — Sam
 
 A machine also has a wiring drawing and operator screens. These two tools let you write them in Python. Each one works on its own, and neither needs a CLICK. Both are early work, so check what they make before you use it on a machine.
 
