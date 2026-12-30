@@ -25,7 +25,7 @@
 <rect x="17" y="259" width="766" height="2" fill="#628262"/>
 <rect x="16.5" y="76.5" width="767" height="185" fill="none" stroke="#6b696b"/>
 <rect x="16" y="261" width="768" height="1" fill="#8e8c8e"/>
-<text x="400" y="185.7" text-anchor="middle" style="white-space:pre" font-family="'Arial', Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#000000" textLength="56.64" lengthAdjust="spacingAndGlyphs">RUNS</text>
+<text x="400" y="212.7" text-anchor="middle" style="white-space:pre" font-family="'Arial', Arial, Helvetica, sans-serif" font-size="95" font-weight="bold" fill="#000000" textLength="269.14" lengthAdjust="spacingAndGlyphs">RUNS</text>
 <text x="400" y="90.9" text-anchor="middle" style="white-space:pre" font-family="'Arial', Arial, Helvetica, sans-serif" font-size="15" fill="#212021" textLength="38.28" lengthAdjust="spacingAndGlyphs">Motor</text>
 </g>
 <g><title>PushButton PB_Start</title>
@@ -38,7 +38,7 @@
 <rect x="16" y="458" width="376" height="2" fill="#009c00"/>
 <rect x="16" y="460" width="376" height="2" fill="#009200"/>
 <rect x="16" y="462" width="376" height="2" fill="#008200"/>
-<text x="204" y="378.2" text-anchor="middle" style="white-space:pre" font-family="'Arial', Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#000000" textLength="45.53" lengthAdjust="spacingAndGlyphs">Start</text>
+<text x="204" y="405.2" text-anchor="middle" style="white-space:pre" font-family="'Arial', Arial, Helvetica, sans-serif" font-size="95" font-weight="bold" fill="#000000" textLength="216.41" lengthAdjust="spacingAndGlyphs">Start</text>
 </g>
 <g><title>PushButton PB_Stop</title>
 <rect x="408" y="278" width="376" height="186" fill="#940000"/>
@@ -50,6 +50,6 @@
 <rect x="408" y="458" width="376" height="2" fill="#760000"/>
 <rect x="408" y="460" width="376" height="2" fill="#6f0000"/>
 <rect x="408" y="462" width="376" height="2" fill="#620000"/>
-<text x="596" y="378.2" text-anchor="middle" style="white-space:pre" font-family="'Arial', Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" textLength="44.39" lengthAdjust="spacingAndGlyphs">Stop</text>
+<text x="596" y="405.2" text-anchor="middle" style="white-space:pre" font-family="'Arial', Arial, Helvetica, sans-serif" font-size="95" font-weight="bold" fill="#ffffff" textLength="211.02" lengthAdjust="spacingAndGlyphs">Stop</text>
 </g>
 </svg>
