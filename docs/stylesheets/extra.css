@@ -74,6 +74,10 @@
   max-width: 26rem;
 }
 
+.md-typeset .tool-panel img.tool-panel__back-panel {
+  max-width: 30rem;
+}
+
 .tool-panel > :last-child {
   margin-bottom: 0;
 }
