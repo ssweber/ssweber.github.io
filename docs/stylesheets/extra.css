@@ -50,6 +50,34 @@
   margin-bottom: 0;
 }
 
+.tool-panel {
+  min-width: 0;
+  margin: 1.2rem 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--pyrung-border);
+  border-radius: 0.45rem;
+}
+
+.md-typeset .tool-panel h3 {
+  margin-top: 0;
+}
+
+.md-typeset .tool-panel img {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--pyrung-border);
+  border-radius: 0.35rem;
+}
+
+.md-typeset .tool-panel img.tool-panel__screen {
+  max-width: 26rem;
+}
+
+.tool-panel > :last-child {
+  margin-bottom: 0;
+}
+
 .pl-demo {
   box-sizing: border-box;
   width: 100%;
