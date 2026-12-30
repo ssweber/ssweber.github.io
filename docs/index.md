@@ -84,7 +84,7 @@ with Sheet("Motor"):
 ### The screen
 
 ```python
-with screen(1, "Motor"):
+with screen(1, "Motor", font="grow"):
     with row():
         lamp("Motor", tag="Motor", on="RUNS", off="STOPPED", grow=1)
     with row(grow=1):
