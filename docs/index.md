@@ -118,7 +118,7 @@ with BackPanel(width=16, height=15) as panel:
 ### The screen
 
 ```python
-with screen(1, "Motor", font="grow"):
+with Screen(1, "Motor", font="grow"):
     with row():
         lamp("Motor", tag="Motor", on="RUNS", off="STOPPED", grow=1)
     with row(grow=1):
