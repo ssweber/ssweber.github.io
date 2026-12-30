@@ -71,7 +71,7 @@ Modbus TCP client and server for CLICK PLCs, plus the data I/O for addresses and
 
 ## Wiring, panels and screens
 
-ferrule is for the wiring drawing, dinrail is for the layout of the back panel, and pycmore is for the operator screens. Each one works on its own, and neither needs a CLICK.
+ferrule is for the wiring drawing, dinrail is for the layout of the back panel, and pycmore is for the operator screens. Each one works on its own, and none of them needs a CLICK.
 
 <div class="library-cards" markdown>
 <div class="library-card" markdown>

@@ -131,7 +131,7 @@ with screen(1, "Motor", font="grow"):
 
 **[pycmore](https://pyrung.com/pycmore/)** puts a row of buttons on the screen where the code has a row of buttons. It picks the sizes, colors and fonts, shows you the screen in your browser, and makes a file that the C-more software imports.
 
-> Once I had Python and AI for my ladder, doing the screens and schematics by hand felt like the '90s. So I built the other two.
+> Once I had Python and AI for my ladder, doing the screens and schematics by hand felt like the '90s. So I built the other three.
 >
 > — Sam
 
