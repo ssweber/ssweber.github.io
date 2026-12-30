@@ -1,6 +1,6 @@
 # Controls as code that looks like the drawing
 
-It started with ladder: a rung in Python that still reads like a rung. The wiring and the screens came next, the same way. Here is one motor in all three.
+It started with ladder: a rung in Python that still reads like a rung. The wiring, the panel and the screens came next, the same way. Here is one motor in all four.
 
 <section class="pl-demo" data-pl-demo data-state="start" data-motor-state="on" role="group" aria-labelledby="pl-demo-title">
   <h2 id="pl-demo-title" class="pl-demo__title">The ladder</h2>
@@ -96,6 +96,25 @@ with Sheet("Motor"):
 **[ferrule](https://pyrung.com/ferrule/)** reads a row from left to right, like the schematic. Each device is declared once, above this part of the file. ferrule numbers the wires, adds the pins and references, checks the circuits and draws the pages, in US or IEC symbols. It works with any brand of parts, with or without a PLC.
 
 <div class="tool-panel" markdown>
+### The panel
+
+```python
+with BackPanel(width=16, height=15) as panel:
+    duct("1.5x3")
+    with dinrail():
+        device("CB1", part=breaker)
+        device("M1", part=starter)
+        spacer()
+        device("PLC1", part=plc)
+    duct("1.5x3")
+```
+
+![The back panel that this code lays out: the breaker, the starter and the PLC on one rail, between two wire ducts](images/motor-panel.svg){ .tool-panel__back-panel }
+</div>
+
+**[dinrail](https://pyrung.com/dinrail/)** stacks the wire duct and the rails in the order that you write them. It works out the positions with the space that each maker recommends, and draws the back panel to scale, with the parts and the cut list.
+
+<div class="tool-panel" markdown>
 ### The screen
 
 ```python
@@ -116,7 +135,7 @@ with screen(1, "Motor", font="grow"):
 >
 > — Sam
 
-Each one works on its own. ferrule and pycmore are early work, so check what they make before you use it on a machine.
+Each one works on its own. ferrule, dinrail and pycmore are early work, so check what they make before you use it on a machine.
 
 <div class="visitor-paths" markdown>
 <div class="visitor-path visitor-path--primary" markdown>
@@ -146,7 +165,7 @@ pyrung is that option. It is an engine that runs ladder the way a CLICK scans it
 A simulator is only as good as its engine, so pyrung is checked against a real CLICK, one case at a time. [Does Click Have a Simulator? Now It Does](blog/click-plc-simulator.md) tells how, and the [conformance page](https://pyrung.com/pyrung/guides/conformance/) has the current count.
 
 !!! warning "A simulator, not a substitute for testing"
-    The conformance results come from one CPU, and yours may differ in ways the suite doesn't reach. Test on the real machine, with proper safeguards, before anything interacts with people. pyrung, ClickNick and pycmore are independent projects, not affiliated with or endorsed by AutomationDirect.
+    The conformance results come from one CPU, and yours may differ in ways the suite doesn't reach. Test on the real machine, with proper safeguards, before anything interacts with people. pyrung, ClickNick, dinrail and pycmore are independent projects, not affiliated with or endorsed by AutomationDirect.
 
 ## Where to start
 
@@ -155,6 +174,7 @@ A simulator is only as good as its engine, so pyrung is checked against a real C
 | See your CLICK program run, with no PLC | [ClickNick](https://pyrung.com/clicknick/) |
 | Write ladder in Python, and test it | [pyrung](https://pyrung.com/pyrung/getting-started/quickstart/) |
 | Draw the wiring of a control panel, with any brand of parts | [ferrule](https://pyrung.com/ferrule/getting-started/quickstart/) |
+| Lay out a back panel to scale, with its cut list | [dinrail](https://pyrung.com/dinrail/quickstart/) |
 | Make the screens of a C-more panel, with any PLC | [pycmore](https://pyrung.com/pycmore/) |
 | Learn ladder, when you know Python | [Know Python? Learn Ladder Logic.](https://pyrung.com/pyrung/learn/) |
 | Run your ladder on a P1AM-200 | [pyrung for CircuitPython](https://pyrung.com/pyrung/guides/circuitpy-quickstart/) |

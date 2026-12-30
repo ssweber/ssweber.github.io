@@ -1,5 +1,5 @@
 site_name: pyrung.com
-site_description: Ladder logic, panel wiring and operator screens as text. Python tools for controls work.
+site_description: Ladder logic, panel wiring, panel layouts and operator screens as text. Python tools for controls work.
 site_url: https://pyrung.com/
 repo_url: https://github.com/ssweber/ssweber.github.io
 repo_name: ssweber/ssweber.github.io
@@ -19,6 +19,7 @@ nav:
   - ClickNick: https://pyrung.com/clicknick/
   - pyrung docs: https://pyrung.com/pyrung/
   - ferrule: https://pyrung.com/ferrule/
+  - dinrail: https://pyrung.com/dinrail/
   - pycmore: https://pyrung.com/pycmore/
   - Blog:
       - Blog: blog/index.md
