@@ -1,5 +1,5 @@
 site_name: pyrung.com
-site_description: Ladder logic as text. Tools for readable, testable CLICK and Python ladder workflows.
+site_description: Ladder logic, panel wiring and operator screens as text. Python tools for controls work.
 site_url: https://pyrung.com/
 repo_url: https://github.com/ssweber/ssweber.github.io
 repo_name: ssweber/ssweber.github.io
@@ -18,6 +18,8 @@ nav:
   - How it fits: overview.md
   - ClickNick: https://pyrung.com/clicknick/
   - pyrung docs: https://pyrung.com/pyrung/
+  - ferrule: https://pyrung.com/ferrule/
+  - pycmore: https://pyrung.com/pycmore/
   - Blog:
       - Blog: blog/index.md
       - Does Click Have a Simulator? Now It Does: blog/click-plc-simulator.md

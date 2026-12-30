@@ -1,11 +1,9 @@
-# Write ladder logic in Python. Test it. Deploy it to CLICK.
+# Controls as code that looks like the drawing
 
-pyrung turns a Python `with` block into a ladder rung: same rungs, same scan order, same timers as the CLICK PLC, with git, pytest, and a debugger around them.
-
-**New:** [ClickNick](https://pyrung.com/clicknick/) runs your saved CLICK program in a Simulator, with no PLC attached. [Does Click Have a Simulator? Now It Does →](blog/click-plc-simulator.md)
+It started with ladder: a rung in Python that still reads like a rung. The wiring and the screens came next, the same way. Here is one motor in all three.
 
 <section class="pl-demo" data-pl-demo data-state="start" data-motor-state="on" role="group" aria-labelledby="pl-demo-title">
-  <h2 id="pl-demo-title" class="pl-demo__title">Same logic, two views</h2>
+  <h2 id="pl-demo-title" class="pl-demo__title">The ladder</h2>
   <div class="pl-demo__views">
     <div class="pl-source">
       <div class="pl-source__label">pyrung</div>
@@ -62,7 +60,48 @@ pyrung turns a Python `with` block into a ladder rung: same rungs, same scan ord
   </div>
 </section>
 
-Condition on the rung, instruction in the body. Same scan order as the PLC, so what passes in pytest is what runs in CLICK.
+**[pyrung](https://pyrung.com/pyrung/)** is where it started. It runs the rungs in the scan order of a CLICK PLC, so you can test them before there is a machine. [ClickNick](https://pyrung.com/clicknick/) then pastes them into CLICK.
+
+<div class="tool-panel" markdown>
+### The wiring
+
+```python
+with Sheet("Motor"):
+    with power(L1, L2, L3):
+        with wire(breaker, starter, overload):
+            load(motor)
+    with power(DC_24V, ret=DC_0V):
+        with wire(plc.y[1], overload.trip.nc):
+            load(starter)
+```
+
+[![The sheet that this code draws: the power circuit of the motor, and the PLC output that pulls in the starter](images/motor-wiring.svg)](images/motor-wiring.svg)
+</div>
+
+**[ferrule](https://pyrung.com/ferrule/)** reads a row from left to right, like the schematic. Each device is declared once, above this part of the file. ferrule numbers the wires, adds the pins and references, checks the circuits and draws the pages, in US or IEC symbols. It works with any brand of parts, with or without a PLC.
+
+<div class="tool-panel" markdown>
+### The screen
+
+```python
+with screen(1, "Motor"):
+    with row():
+        lamp("Motor", tag="Motor", on="RUNS", off="STOPPED", grow=1)
+    with row(grow=1):
+        button("Start", tag="Start", role="start", grow=1)
+        button("Stop", tag="Stop", role="stop", grow=1)
+```
+
+![The screen that this code makes: a lamp that says RUNS over a Start and a Stop button](images/motor-screen.svg){ .tool-panel__screen }
+</div>
+
+**[pycmore](https://pyrung.com/pycmore/)** puts a row of buttons on the screen where the code has a row of buttons. It picks the sizes, colors and fonts, shows you the screen in your browser, and makes a file that the C-more software imports.
+
+> Once I had Python and AI for my ladder, doing the screens and schematics by hand felt like the '90s. So I built the other two.
+>
+> — Sam
+
+Each one works on its own. ferrule and pycmore are early work, so check what they make before you use it on a machine.
 
 <div class="visitor-paths" markdown>
 <div class="visitor-path visitor-path--primary" markdown>
@@ -83,67 +122,7 @@ Condition on the rung, instruction in the body. Same scan order as the PLC, so w
 </div>
 </div>
 
-## Wiring and screens in Python
-
-> Once I had Python and AI for my ladder, doing the screens and schematics by hand felt like the '90s. So I built the other two.
->
-> — Sam
-
-A machine also has a wiring drawing and operator screens. These two tools let you write them in Python. Each one works on its own, and neither needs a CLICK. Both are early work, so check what they make before you use it on a machine.
-
-<div class="tool-panel" markdown>
-### Wiring: ferrule
-
-Write each circuit as a row, the way the schematic reads. ferrule numbers the wires, checks the circuits and draws the pages as a PDF, in US or IEC symbols. It isn't tied to a brand, and you don't need a PLC. Use the generic parts, or declare your own.
-
-This is one sheet. The quickstart has the whole file, where each device is declared once.
-
-```python
-with Sheet("Control"):
-    with power(DC_24V, ret=DC_0V):
-        with wire(stop.nc, Or(start, pump_starter.aux), pump_overload.trip.nc):
-            load(pump_starter)
-```
-
-[![Part of the sheet that this code draws: a stop button, a start button with the starter's contact under it, the overload contact and the starter's coil](images/ferrule-control.svg)](images/ferrule-control.svg)
-
-`pip install ferrule`, or `uv add ferrule` in a uv project.
-
-[ferrule quickstart](https://github.com/ssweber/ferrule/blob/main/docs/getting-started/quickstart.md){ .md-button }
-</div>
-
-<div class="tool-panel" markdown>
-### Screens: pycmore
-
-Say what goes on the screen of an AutomationDirect C-more panel, and look at it in your browser. pycmore picks the places, sizes, colors and fonts, and makes a file that the C-more software imports. It can also write a first Python script from the screens of an old EA9 or C-more Micro project. You need Windows and the C-more software for the import.
-
-```python
-with screen(1, "Fill tank"):
-    with row():
-        text_display(
-            "State",
-            tag="State",
-            states={0: "Stopped", 1: "Filling", 2: "Too full"},
-            roles={1: "success", 2: "danger"},
-            grow=1,
-        )
-        lamp("Valve", tag="Valve_Open", on="OPEN", off="CLOSED")
-    with row():
-        numeric_display("Level, %", tag="Level", limits=(0, 100), grow=1)
-        numeric_entry("Fill to, %", tag="Setpoint", limits=(0, 90), grow=1)
-    with row(grow=1):
-        button("Start", tag="Start", role="start", grow=1)
-        button("Stop", tag="Stop", role="stop", grow=1)
-```
-
-![The preview of this screen: the state Filling, an open valve, two numbers, Start and Stop](images/pycmore-fill-tank.svg){ .tool-panel__screen }
-
-`pip install pycmore`, or `uv add pycmore` in a uv project.
-
-[pycmore docs](https://pyrung.com/pycmore/){ .md-button }
-</div>
-
-## Why
+## Why pyrung
 
 CLICK PLCs ship with no simulator, no version control beyond copies of a `.ckp`, and no way to test a program short of downloading it to a real PLC. You draw the ladder in CLICK Programming Software, download it to hardware, and hope. The Structured Text crowd has options. The ladder crowd doesn't.
 
