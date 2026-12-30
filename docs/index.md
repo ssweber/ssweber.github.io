@@ -148,19 +148,16 @@ A simulator is only as good as its engine, so pyrung is checked against a real C
 !!! warning "A simulator, not a substitute for testing"
     The conformance results come from one CPU, and yours may differ in ways the suite doesn't reach. Test on the real machine, with proper safeguards, before anything interacts with people. pyrung, ClickNick and pycmore are independent projects, not affiliated with or endorsed by AutomationDirect.
 
-## Who it's for
+## Where to start
 
-**CLICK programmers** who want to see a program run before it is on a machine. Keep drawing ladder in CLICK. ClickNick simulates what you saved and shows the rung-by-rung difference before you paste anything back.
-
-**Controls engineers** who want to test CLICK logic without hardware. Write with plain tag names, map them to X, Y, C, and DS addresses when you're ready, and let the validator tell you what CLICK's memory banks will and won't accept before you find out at the PLC.
-
-**People who draw or build control panels**, with any brand of parts. Write the wiring as text with ferrule, and see each change in a diff. When a pin isn't connected, ferrule names the line and the fix.
-
-**People who make C-more screens**, with any PLC. Write the screens as text with pycmore, and check them in your browser before you import them.
-
-**Python developers** entering industrial automation. pyrung teaches ladder logic in the language and tools you already have: Python, pytest, and VS Code. Start with [Know Python? Learn Ladder Logic.](https://pyrung.com/pyrung/learn/)
-
-**Makers and P1AM-200 users** who want a real scan cycle without writing the plumbing. The same program you tested on your laptop generates a CircuitPython scan loop with timers, counters, Modbus TCP, and SD-backed retentive state.
+| You want to | Start with |
+|---|---|
+| See your CLICK program run, with no PLC | [ClickNick](https://pyrung.com/clicknick/) |
+| Write ladder in Python, and test it | [pyrung](https://pyrung.com/pyrung/getting-started/quickstart/) |
+| Draw the wiring of a control panel, with any brand of parts | [ferrule](https://pyrung.com/ferrule/getting-started/quickstart/) |
+| Make the screens of a C-more panel, with any PLC | [pycmore](https://pyrung.com/pycmore/) |
+| Learn ladder, when you know Python | [Know Python? Learn Ladder Logic.](https://pyrung.com/pyrung/learn/) |
+| Run your ladder on a P1AM-200 | [pyrung for CircuitPython](https://pyrung.com/pyrung/guides/circuitpy-quickstart/) |
 
 ## Under the hood
 
