@@ -1,6 +1,10 @@
-# Write ladder logic in Python. Test it. Deploy it to CLICK.
+# Write your ladder, your wiring and your screens in Python.
 
-pyrung turns a Python `with` block into a ladder rung: same rungs, same scan order, same timers as the CLICK PLC, with git, pytest, and a debugger around them.
+Three tools keep controls work as text that you can read, test and compare in git. Each one works on its own.
+
+- **[pyrung](https://pyrung.com/pyrung/)** runs and tests ladder logic, and deploys it to a CLICK PLC.
+- **[ferrule](https://pyrung.com/ferrule/)** draws the wiring of a control panel, with any brand of parts.
+- **[pycmore](https://pyrung.com/pycmore/)** makes the screens of a C-more operator panel.
 
 **New:** [ClickNick](https://pyrung.com/clicknick/) runs your saved CLICK program in a Simulator, with no PLC attached. [Does Click Have a Simulator? Now It Does →](blog/click-plc-simulator.md)
 
@@ -109,7 +113,7 @@ with Sheet("Control"):
 
 `pip install ferrule`, or `uv add ferrule` in a uv project.
 
-[ferrule quickstart](https://github.com/ssweber/ferrule/blob/main/docs/getting-started/quickstart.md){ .md-button }
+[ferrule docs](https://pyrung.com/ferrule/){ .md-button }
 </div>
 
 <div class="tool-panel" markdown>

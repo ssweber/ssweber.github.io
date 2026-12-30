@@ -81,7 +81,7 @@ ferrule is for the wiring drawing, and pycmore is for the operator screens. Each
 
 Control panel wiring as Python. It numbers the wires, checks the circuits and draws the pages, in US or IEC symbols. It works with any brand of parts, with or without a PLC.
 
-[ferrule →](https://github.com/ssweber/ferrule)
+[ferrule →](https://pyrung.com/ferrule/)
 </div>
 <div class="library-card" markdown>
 <span class="library-card__name">pycmore</span>
