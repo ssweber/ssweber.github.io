@@ -4,8 +4,8 @@ These are the templates for the CHANGELOG and the release notes of pyclickplc, l
 ClickNick (Sam, 2026-11-29). A session fills in the template. It does not copy the shape of the last
 release, because a copied shape grows with every release and loses parts.
 
-The rule for what gets a line is in [`README.md`](README.md) under "What a release note names". In short:
-a change gets its own line only if a user would notice it in a form that people actually write.
+A change gets its own line only if a user would notice it in a form that people actually write (Sam,
+2026-11-29).
 
 ## Restraint
 
