@@ -109,7 +109,7 @@ with Subpanel(width=16, height=15) as panel:
     duct("1.5x3")
 ```
 
-![The subpanel that this code lays out: the breaker, the starter and the PLC on one rail, between two wire ducts](images/motor-panel.svg){ .tool-panel__subpanel }
+[![The subpanel that this code lays out: the breaker, the starter and the PLC on one rail, between two wire ducts](images/motor-panel.svg){ .tool-panel__subpanel }](images/motor-panel.svg)
 </div>
 
 **[dinrail](https://pyrung.com/dinrail/)** stacks the wire duct and the rails in the order that you write them. It works out the positions with the space that each maker recommends, and draws the subpanel to scale, with the parts and the cut list.
