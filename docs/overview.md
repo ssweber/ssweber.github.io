@@ -71,7 +71,7 @@ Modbus TCP client and server for CLICK PLCs, plus the data I/O for addresses and
 
 ## Wiring, panels and screens
 
-ferrule is for the wiring drawing, dinrail is for the layout of the back panel, and pycmore is for the operator screens. Each one works on its own, and none of them needs a CLICK.
+ferrule is for the wiring drawing, dinrail is for the layout of the control panel, and pycmore is for the operator screens. Each one works on its own, and none of them needs a CLICK.
 
 <div class="library-cards" markdown>
 <div class="library-card" markdown>
@@ -88,7 +88,7 @@ Control panel wiring as Python. It numbers the wires, checks the circuits and dr
 
 ### The panel
 
-Back panel layouts as Python: rails, wire duct and devices. It keeps the space that each maker recommends, and draws the panel to scale with the cut list. Use the parts that it knows, or give the sizes of your own.
+Control panel layouts as Python: rails, wire duct and devices. It keeps the space that each maker recommends, and draws the panel to scale with the cut list. Use the parts that it knows, or give the sizes of your own.
 
 [dinrail →](https://pyrung.com/dinrail/)
 </div>

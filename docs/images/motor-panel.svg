@@ -1,51 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="498.922mm" height="416.11mm" viewBox="-65.522 -13.11 498.922 416.11">
-<style>.paper { fill: #fff }
-.panel { fill: none; stroke: #000; stroke-width: 1.4 }
-.margin { fill: none; stroke: #777; stroke-width: 0.35; stroke-dasharray: 4 3 }
-.bolt { fill: #fff; stroke: #000; stroke-width: 0.6 }
-.duct { fill: #d9dbdf; stroke: #555; stroke-width: 0.5 }
-.rail { fill: #e6dcb8; stroke: #776; stroke-width: 0.4 }
-.device { fill: #fff; stroke: #000; stroke-width: 0.7 }
-.outline { fill: none; stroke: #000; stroke-width: 0.7 }
-.unit { fill: none; stroke: #000; stroke-width: 0.2 }
-.look { fill: none; stroke: #9298a1; stroke-width: 0.3 }
-.look-dark { fill: #e6e8ec; stroke: #9298a1; stroke-width: 0.3 }
-.center { fill: none; stroke: #c00; stroke-width: 0.3; stroke-dasharray: 10 2 2 2 }
-.hole { fill: none; stroke: #04a; stroke-width: 0.6 }
-.dim { fill: none; stroke: #04a; stroke-width: 0.35 }
-.bar { fill: #000; stroke: #000; stroke-width: 0.5 }
-.rule { fill: none; stroke: #000; stroke-width: 0.35 }
-.low { fill: none; stroke: #b45000; stroke-width: 0.8 }
-.keep { fill: none; stroke: #777; stroke-width: 0.35; stroke-dasharray: 1.5 1.5 }
-.origin { fill: #fff; stroke: #04a; stroke-width: 0.5 }
-.outside { fill: #f6b8b8; opacity: 0.5 }
-.error-banner { fill: #c00000 }
-.warning-banner { fill: #b45000 }
-.tag { fill: #000; font-weight: bold }
-.size { fill: #04a; font-weight: bold }
-.detail { fill: #333 }
-.text { fill: #000 }
-.head { fill: #000; font-weight: bold }
-.low-size { fill: #b45000; font-weight: bold }
-.error-text { fill: #c00000; font-weight: bold }
-.banner-text { fill: #fff; font-weight: bold }
-.error { stroke: #c00000; stroke-width: 1.6 }
-.warning { stroke: #b45000; stroke-width: 1.4 }
-text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; dominant-baseline: central }</style>
-<rect class="paper" x="-65.522" y="-13.11" width="777.842" height="453.103"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="dinrail dinrail-6-555" width="495.359mm" height="438.355mm" viewBox="-63.395 -13.11 495.359 438.355">
+<style>.dinrail-6-555 .paper { fill: #fff }
+.dinrail-6-555 .panel { fill: none; stroke: #000; stroke-width: 0.885 }
+.dinrail-6-555 .margin { fill: none; stroke: #8a8a8a; stroke-width: 0.295; stroke-dasharray: 3.277 2.294 }
+.dinrail-6-555 .bolt { fill: #fff; stroke: #000; stroke-width: 0.393 }
+.dinrail-6-555 .duct { fill: #ececec; stroke: #000; stroke-width: 0.393 }
+.dinrail-6-555 .rail { fill: #fff; stroke: #000; stroke-width: 0.393 }
+.dinrail-6-555 .bend { fill: none; stroke: #000; stroke-width: 0.295 }
+.dinrail-6-555 .device { fill: #fff; stroke: #000; stroke-width: 0.59 }
+.dinrail-6-555 .outline { fill: none; stroke: #000; stroke-width: 0.59 }
+.dinrail-6-555 .unit { fill: none; stroke: #000; stroke-width: 0.295 }
+.dinrail-6-555 .look { fill: none; stroke: #8a8a8a; stroke-width: 0.295 }
+.dinrail-6-555 .look-front { fill: #fff; stroke: #8a8a8a; stroke-width: 0.295 }
+.dinrail-6-555 .center { fill: none; stroke: #000; stroke-width: 0.295; stroke-dasharray: 7.866 1.704 1.704 1.704 }
+.dinrail-6-555 .hole { fill: none; stroke: #000; stroke-width: 0.393 }
+.dinrail-6-555 .dim { fill: none; stroke: #000; stroke-width: 0.393 }
+.dinrail-6-555 .arrow { fill: #000 }
+.dinrail-6-555 .bar { fill: #000; stroke: #000; stroke-width: 0.393 }
+.dinrail-6-555 .grid { fill: none; stroke: #000; stroke-width: 0.393 }
+.dinrail-6-555 .low { fill: none; stroke: #b45000; stroke-width: 0.393 }
+.dinrail-6-555 .low-arrow { fill: #b45000 }
+.dinrail-6-555 .keep { fill: none; stroke: #000; stroke-width: 0.295; stroke-dasharray: 2.294 1.704 }
+.dinrail-6-555 .latch { fill: none; stroke: #8a8a8a; stroke-width: 0.295; stroke-dasharray: 2.294 1.704 }
+.dinrail-6-555 .behind { fill: none; stroke: #c8c8c8; stroke-width: 0.295 }
+.dinrail-6-555 .behind-tag { fill: #aaa }
+.dinrail-6-555 .cutout { fill: none; stroke: #000; stroke-width: 0.393; stroke-dasharray: 1.966 1.311 }
+.dinrail-6-555 .cutout-center { fill: none; stroke: #000; stroke-width: 0.393 }
+.dinrail-6-555 .origin { fill: #fff; stroke: #000; stroke-width: 0.393 }
+.dinrail-6-555 .outside { fill: #f6b8b8; opacity: 0.5 }
+.dinrail-6-555 .error-banner { fill: #c00000 }
+.dinrail-6-555 .warning-banner { fill: #b45000 }
+.dinrail-6-555 .tag { fill: #000; font-weight: bold }
+.dinrail-6-555 .size { fill: #000 }
+.dinrail-6-555 .detail { fill: #000 }
+.dinrail-6-555 .text { fill: #000 }
+.dinrail-6-555 .head { fill: #000; font-weight: bold }
+.dinrail-6-555 .low-size { fill: #b45000; font-weight: bold }
+.dinrail-6-555 .error-text { fill: #c00000; font-weight: bold }
+.dinrail-6-555 .banner-text { fill: #fff; font-weight: bold }
+.dinrail-6-555 .error { stroke: #c00000; stroke-width: 0.885 }
+.dinrail-6-555 .warning { stroke: #b45000; stroke-width: 0.885 }
+.dinrail-6-555 text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; dominant-baseline: central }</style>
+<rect class="paper" x="-63.395" y="-13.11" width="495.359" height="438.355"/>
 <rect class="margin" x="25.4" y="25.4" width="355.6" height="330.2"/>
 <rect class="duct" x="25.4" y="25.4" width="355.6" height="38.1"/>
 <line class="center" x1="25.4" y1="44.45" x2="381" y2="44.45"/>
 <rect class="duct" x="25.4" y="317.5" width="355.6" height="38.1"/>
 <line class="center" x1="25.4" y1="336.55" x2="381" y2="336.55"/>
 <rect class="rail" x="25.4" y="166.65" width="355.6" height="35"/>
+<line class="bend" x1="25.4" y1="170.65" x2="381" y2="170.65"/>
+<line class="bend" x1="25.4" y1="197.65" x2="381" y2="197.65"/>
 <line class="center" x1="25.4" y1="184.15" x2="381" y2="184.15"/>
 <line class="dim" x1="0" y1="44.45" x2="25.4" y2="44.45"/>
 <line class="dim" x1="0" y1="184.15" x2="25.4" y2="184.15"/>
 <line class="dim" x1="0" y1="336.55" x2="25.4" y2="336.55"/>
 <rect class="keep" x="302.1" y="101.65" width="53.5" height="38.1"/>
-<text class="detail" x="328.85" y="118.262" font-size="4.064">keep free: battery</text>
-<text class="detail" x="328.85" y="123.138" font-size="4.064">door</text>
+<text class="detail" x="328.85" y="117.75" font-size="4.916">keep free:</text>
+<text class="detail" x="328.85" y="123.65" font-size="4.916">battery door</text>
 <rect class="device" x="25.4" y="164.55" width="8" height="45.1"/>
 <rect class="device" x="25.4" y="164.55" width="8" height="45.1"/>
 <line class="unit" x1="25.4" y1="164.55" x2="33.4" y2="209.65"/>
@@ -55,14 +65,14 @@ text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; dominant-
 <line class="look" x1="69.667" y1="142.95" x2="69.667" y2="223.95"/>
 <line class="look" x1="33.4" y1="154.95" x2="87.8" y2="154.95"/>
 <line class="look" x1="33.4" y1="211.95" x2="87.8" y2="211.95"/>
-<rect class="look-dark" x="41.016" y="156.72" width="39.168" height="6.48" rx="1"/>
+<rect class="look-front" x="41.016" y="156.72" width="39.168" height="6.48" rx="1"/>
 <rect class="device" x="87.8" y="139.65" width="53" height="125.1"/>
 <polyline class="look" points="87.8,151.65 102.375,151.65 102.375,167.913 126.225,167.913 126.225,151.65 140.8,151.65"/>
-<rect class="look-dark" x="109.015" y="154.496" width="10.571" height="10.571" rx="1.057"/>
+<rect class="look-front" x="109.015" y="154.496" width="10.571" height="10.571" rx="1.057"/>
 <line class="look" x1="87.8" y1="232.224" x2="140.8" y2="232.224"/>
 <line class="look" x1="87.8" y1="252.75" x2="140.8" y2="252.75"/>
 <circle class="look" cx="104.76" cy="242.232" r="6"/>
-<rect class="look-dark" x="119.04" y="237.432" width="9.6" height="9.6" rx="1"/>
+<rect class="look-front" x="119.04" y="237.432" width="9.6" height="9.6" rx="1"/>
 <rect class="device" x="140.8" y="164.55" width="8" height="45.1"/>
 <rect class="device" x="140.8" y="164.55" width="8" height="45.1"/>
 <line class="unit" x1="140.8" y1="164.55" x2="148.8" y2="209.65"/>
@@ -86,50 +96,57 @@ text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; dominant-
 <rect class="device" x="355.6" y="164.55" width="8" height="45.1"/>
 <line class="unit" x1="355.6" y1="164.55" x2="363.6" y2="209.65"/>
 <line class="unit" x1="355.6" y1="209.65" x2="363.6" y2="164.55"/>
-<text class="detail" x="203.2" y="44.45" font-size="5.899" stroke="#d9dbdf" stroke-width="3.658" stroke-linejoin="round" paint-order="stroke">1.5x3 duct, cut 14</text>
-<text class="detail" x="203.2" y="336.55" font-size="5.899" stroke="#d9dbdf" stroke-width="3.658" stroke-linejoin="round" paint-order="stroke">1.5x3 duct, cut 14</text>
-<text class="tag" x="60.6" y="183.45" font-size="7.21" stroke="#fff" stroke-width="4.47" stroke-linejoin="round" paint-order="stroke">CB1</text>
+<text class="detail" x="203.2" y="44.45" font-size="5.735" stroke="#ececec" stroke-width="3.556" stroke-linejoin="round" paint-order="stroke">1.5x3 duct, cut 14</text>
+<text class="detail" x="203.2" y="336.55" font-size="5.735" stroke="#ececec" stroke-width="3.556" stroke-linejoin="round" paint-order="stroke">1.5x3 duct, cut 14</text>
+<text class="tag" x="60.6" y="183.45" font-size="6.555" stroke="#fff" stroke-width="4.064" stroke-linejoin="round" paint-order="stroke">CB1</text>
 <rect class="outline" x="33.4" y="142.95" width="54.4" height="81"/>
-<text class="tag" x="114.3" y="202.2" font-size="7.21" stroke="#fff" stroke-width="4.47" stroke-linejoin="round" paint-order="stroke">M1</text>
+<text class="tag" x="114.3" y="202.2" font-size="6.555" stroke="#fff" stroke-width="4.064" stroke-linejoin="round" paint-order="stroke">M1</text>
 <rect class="outline" x="87.8" y="139.65" width="53" height="125.1"/>
-<text class="tag" x="328.85" y="182.25" font-size="7.21" stroke="#fff" stroke-width="4.47" stroke-linejoin="round" paint-order="stroke">PLC1</text>
+<text class="tag" x="328.85" y="182.25" font-size="6.555" stroke="#fff" stroke-width="4.064" stroke-linejoin="round" paint-order="stroke">PLC1</text>
 <rect class="outline" x="302.1" y="139.75" width="53.5" height="85"/>
 <rect class="panel" x="0" y="0" width="406.4" height="381"/>
 <polyline class="dim" points="0,44.45 -5.244,44.45 -10.488,44.45"/>
-<text class="size" x="-12.454" y="41.5" font-size="6.555" style="text-anchor: end">1 3/4</text>
-<text class="detail" x="-12.454" y="47.727" font-size="4.261" style="text-anchor: end">center of duct</text>
+<text class="size" x="-12.454" y="41.5" font-size="5.735" style="text-anchor: end">1 3/4</text>
+<text class="detail" x="-12.454" y="47.727" font-size="4.916" style="text-anchor: end">center of duct</text>
 <polyline class="dim" points="0,184.15 -5.244,184.15 -10.488,184.15"/>
-<text class="size" x="-12.454" y="181.2" font-size="6.555" style="text-anchor: end">7 1/4</text>
-<text class="detail" x="-12.454" y="187.427" font-size="4.261" style="text-anchor: end">center of rail</text>
+<text class="size" x="-12.454" y="181.2" font-size="5.735" style="text-anchor: end">7 1/4</text>
+<text class="detail" x="-12.454" y="187.427" font-size="4.916" style="text-anchor: end">center of rail</text>
 <polyline class="dim" points="0,336.55 -5.244,336.55 -10.488,336.55"/>
-<text class="size" x="-12.454" y="333.6" font-size="6.555" style="text-anchor: end">13 1/4</text>
-<text class="detail" x="-12.454" y="339.827" font-size="4.261" style="text-anchor: end">center of duct</text>
+<text class="size" x="-12.454" y="333.6" font-size="5.735" style="text-anchor: end">13 1/4</text>
+<text class="detail" x="-12.454" y="339.827" font-size="4.916" style="text-anchor: end">center of duct</text>
 <line class="dim" x1="140.8" y1="159.962" x2="302.1" y2="159.962"/>
-<polyline class="dim" points="143.75,158.487 140.8,159.962 143.75,161.436"/>
-<polyline class="dim" points="299.15,161.436 302.1,159.962 299.15,158.487"/>
-<text class="size" x="221.45" y="159.962" font-size="5.899" stroke="#fff" stroke-width="3.658" stroke-linejoin="round" paint-order="stroke">6 3/8</text>
+<polyline class="arrow" points="144.733,159.175 140.8,159.962 144.733,160.748"/>
+<polyline class="arrow" points="298.167,160.748 302.1,159.962 298.167,159.175"/>
+<text class="size" x="221.45" y="159.962" font-size="5.735" stroke="#fff" stroke-width="3.556" stroke-linejoin="round" paint-order="stroke">6 3/8</text>
 <line class="dim" x1="25.4" y1="201.65" x2="25.4" y2="272.616"/>
 <line class="dim" x1="381" y1="201.65" x2="381" y2="272.616"/>
 <line class="dim" x1="25.4" y1="269.994" x2="381" y2="269.994"/>
-<polyline class="dim" points="28.35,268.519 25.4,269.994 28.35,271.469"/>
-<polyline class="dim" points="378.05,271.469 381,269.994 378.05,268.519"/>
-<text class="size" x="203.2" y="269.994" font-size="5.244" stroke="#fff" stroke-width="3.251" stroke-linejoin="round" paint-order="stroke">rail, cut 14</text>
+<polyline class="arrow" points="29.333,269.207 25.4,269.994 29.333,270.78"/>
+<polyline class="arrow" points="377.067,270.78 381,269.994 377.067,269.207"/>
+<text class="size" x="203.2" y="269.994" font-size="5.735" stroke="#fff" stroke-width="3.556" stroke-linejoin="round" paint-order="stroke">rail, cut 14</text>
 <line class="dim" x1="0" y1="396.732" x2="406.4" y2="396.732"/>
-<polyline class="dim" points="2.95,395.257 0,396.732 2.95,398.206"/>
-<polyline class="dim" points="403.45,398.206 406.4,396.732 403.45,395.257"/>
+<polyline class="arrow" points="3.933,395.945 0,396.732 3.933,397.518"/>
+<polyline class="arrow" points="402.467,397.518 406.4,396.732 402.467,395.945"/>
 <line class="dim" x1="422.132" y1="0" x2="422.132" y2="381"/>
-<polyline class="dim" points="420.657,2.95 422.132,0 423.606,2.95"/>
-<polyline class="dim" points="423.606,378.05 422.132,381 420.657,378.05"/>
+<polyline class="arrow" points="421.345,3.933 422.132,0 422.918,3.933"/>
+<polyline class="arrow" points="422.918,377.067 422.132,381 421.345,377.067"/>
 <line class="dim" x1="0" y1="384.277" x2="0" y2="400.009"/>
 <line class="dim" x1="406.4" y1="384.277" x2="406.4" y2="400.009"/>
 <line class="dim" x1="409.677" y1="0" x2="425.409" y2="0"/>
 <line class="dim" x1="409.677" y1="381" x2="425.409" y2="381"/>
-<text class="size" x="203.2" y="396.732" font-size="6.555" stroke="#fff" stroke-width="4.064" stroke-linejoin="round" paint-order="stroke">16 wide</text>
-<text class="size" x="422.132" y="190.5" font-size="6.555" stroke="#fff" stroke-width="4.064" stroke-linejoin="round" paint-order="stroke" transform="rotate(-90 422.132 190.5)">15 high</text>
+<text class="size" x="203.2" y="396.732" font-size="5.735" stroke="#fff" stroke-width="3.556" stroke-linejoin="round" paint-order="stroke">16 wide</text>
+<text class="size" x="422.132" y="190.5" font-size="5.735" stroke="#fff" stroke-width="3.556" stroke-linejoin="round" paint-order="stroke" transform="rotate(-90 422.132 190.5)">15 high</text>
 <circle class="origin" cx="0" cy="0" r="2.294"/>
-<text class="size" x="-3.277" y="-5.244" font-size="5.244" style="text-anchor: end">0,0</text>
+<text class="size" x="-3.277" y="-5.244" font-size="4.916" style="text-anchor: end">0,0</text>
 <line class="dim" x1="203.2" y1="355.6" x2="203.2" y2="381"/>
-<polyline class="dim" points="201.725,358.55 203.2,355.6 204.675,358.55"/>
-<polyline class="dim" points="204.675,378.05 203.2,381 201.725,378.05"/>
+<polyline class="arrow" points="202.413,359.533 203.2,355.6 203.987,359.533"/>
+<polyline class="arrow" points="203.987,377.067 203.2,381 202.413,377.067"/>
 <text class="size" x="207.133" y="368.3" font-size="4.916" style="text-anchor: start">1 margin all round</text>
+<text class="head" x="0" y="415.413" font-size="6.555" style="text-anchor: start">Subpanel</text>
+<rect class="bar" x="44.088" y="413.774" width="50.8" height="3.277"/>
+<rect class="bolt" x="94.888" y="413.774" width="50.8" height="3.277"/>
+<rect class="bar" x="145.688" y="413.774" width="50.8" height="3.277"/>
+<rect class="bolt" x="196.488" y="413.774" width="50.8" height="3.277"/>
+<rect class="bar" x="247.288" y="413.774" width="50.8" height="3.277"/>
+<text class="detail" x="303.332" y="415.413" font-size="4.916" style="text-anchor: start">10 in long. On a print, measure it to get the scale.</text>
 </svg>
