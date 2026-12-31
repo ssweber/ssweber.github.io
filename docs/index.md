@@ -135,7 +135,7 @@ with Screen(1, "Motor", font="grow"):
 >
 > — Sam
 
-Each one works on its own. ferrule, dinrail and pycmore are early work, so check what they make before you use it on a machine.
+Each one works on its own.
 
 <div class="visitor-paths" markdown>
 <div class="visitor-path visitor-path--primary" markdown>
