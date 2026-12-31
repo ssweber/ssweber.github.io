@@ -1,8 +1,8 @@
 site_name: pyrung.com
 site_description: Ladder logic, panel wiring, panel layouts and operator screens as text. Python tools for controls work.
 site_url: https://pyrung.com/
-repo_url: https://github.com/ssweber/ssweber.github.io
-repo_name: ssweber/ssweber.github.io
+repo_url: https://github.com/ssweber
+repo_name: ssweber
 
 theme:
   name: material
