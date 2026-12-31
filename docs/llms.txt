@@ -11,4 +11,4 @@
 - [pyclickplc](https://pyrung.com/pyclickplc/): CLICK-compatible Modbus TCP and address, nickname, and Data View tooling.
 - [ferrule](https://pyrung.com/ferrule/): Control panel wiring as Python: wire numbers, circuit checks and drawn pages in US or IEC symbols. Not tied to a brand or a PLC.
 - [dinrail](https://pyrung.com/dinrail/): Control panel layouts as Python: rails, wire duct and devices, drawn to scale with the makers' clearances and a cut list. Not tied to a brand.
-- [pycmore](https://pyrung.com/pycmore/): Operator screens for AutomationDirect C-more panels as Python, with a browser preview. It also copies the tags, messages and alarms of an open project to text files and back. In C-more Micro, it copies only tags and messages.
+- [pycmore](https://pyrung.com/pycmore/): Operator screens for AutomationDirect C-more panels as Python, with a browser preview. It also copies the tags, messages and alarms of an open project to text files and back. In C-more Micro, it reads and writes the alarms in the saved project file, not in the open project.
