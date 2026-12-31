@@ -99,7 +99,7 @@ with Sheet("Motor"):
 ### The panel
 
 ```python
-with BackPanel(width=16, height=15) as panel:
+with Subpanel(width=16, height=15) as panel:
     duct("1.5x3")
     with dinrail():
         device("CB1", part=breaker)
@@ -109,10 +109,10 @@ with BackPanel(width=16, height=15) as panel:
     duct("1.5x3")
 ```
 
-![The back panel that this code lays out: the breaker, the starter and the PLC on one rail, between two wire ducts](images/motor-panel.svg){ .tool-panel__back-panel }
+[![The subpanel that this code lays out: the breaker, the starter and the PLC on one rail, between two wire ducts](images/motor-panel.svg){ .tool-panel__subpanel }](images/motor-panel.svg)
 </div>
 
-**[dinrail](https://pyrung.com/dinrail/)** stacks the wire duct and the rails in the order that you write them. It works out the positions with the space that each maker recommends, and draws the back panel to scale, with the parts and the cut list.
+**[dinrail](https://pyrung.com/dinrail/)** stacks the wire duct and the rails in the order that you write them. It works out the positions with the space that each maker recommends, and draws the subpanel to scale, with the parts and the cut list.
 
 <div class="tool-panel" markdown>
 ### The screen
@@ -174,7 +174,7 @@ A simulator is only as good as its engine, so pyrung is checked against a real C
 | See your CLICK program run, with no PLC | [ClickNick](https://pyrung.com/clicknick/) |
 | Write ladder in Python, and test it | [pyrung](https://pyrung.com/pyrung/getting-started/quickstart/) |
 | Draw the wiring of a control panel, with any brand of parts | [ferrule](https://pyrung.com/ferrule/getting-started/quickstart/) |
-| Lay out a back panel to scale, with its cut list | [dinrail](https://pyrung.com/dinrail/quickstart/) |
+| Lay out a control panel to scale, with its cut list | [dinrail](https://pyrung.com/dinrail/quickstart/) |
 | Make the screens of a C-more panel, with any PLC | [pycmore](https://pyrung.com/pycmore/) |
 | Learn ladder, when you know Python | [Know Python? Learn Ladder Logic.](https://pyrung.com/pyrung/learn/) |
 | Run your ladder on a P1AM-200 | [pyrung for CircuitPython](https://pyrung.com/pyrung/guides/circuitpy-quickstart/) |
